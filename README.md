@@ -4,7 +4,7 @@
 
 Department of Physics, City University of Hong Kong
 
-[Read the preprint](saturation.pdf) · [Download the LaTeX source](https://raw.githubusercontent.com/jhe18568/rsa-local-decisions/main/downloads/saturation-source.zip) · [Download the Lean proofs](https://raw.githubusercontent.com/jhe18568/rsa-local-decisions/main/downloads/saturation-lean.zip)
+[Read the preprint](saturation.pdf) · [Zenodo DOI 10.5281/zenodo.25323427](https://doi.org/10.5281/zenodo.25323427) · [Download the LaTeX source](https://raw.githubusercontent.com/jhe18568/rsa-local-decisions/main/downloads/saturation-source.zip) · [Download the Lean proofs](https://raw.githubusercontent.com/jhe18568/rsa-local-decisions/main/downloads/saturation-lean.zip)
 
 When can a point that is still bare already be counted toward the final coverage of a surface? A local test on accepted particles distinguishes certain coverage, certain noncoverage and cases where either outcome remains possible.
 
