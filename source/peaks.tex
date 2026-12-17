@@ -1,0 +1,58 @@
+
+\begin{tikzpicture}[font=\fontsize{10.15bp}{11.85bp}\selectfont,line width=.51pt,line join=round]
+\definecolor{sea}{HTML}{126672}
+\definecolor{clay}{HTML}{A5451B}
+\begin{scope}[x=2.12cm,y=2.12cm]
+\node at (-1.45,1.19) {(a)};
+\coordinate (A) at (-1.08,0);
+\coordinate (Y) at (75:1.08);
+\coordinate (Z) at (-75:1.08);
+\begin{scope}
+\clip (-1.22,-1.16) rectangle (1.4,1.16);
+\foreach \i in {A,Y,Z}{\fill[sea!11] (\i) circle[radius=1];}
+\foreach \i in {A,Y,Z}{\draw[sea!70] (\i) circle[radius=1];}
+\end{scope}
+\draw[densely dashed] (0,0) circle[radius=1.08];
+\draw[black!62] (A)--(Y)--(Z)--cycle;
+\draw[clay,thick] (0,0)--(.279525,0);
+\draw[clay] (.23,0)--(.23,.05)--(.279525,.05);
+\draw[clay] (.14,0)--(.48,-.32) node[below,fill=sea!11,inner sep=1pt] {$k$};
+\draw (0,0)--(A);
+\node at (-.58,.125) {$1+h$};
+\fill (0,0) circle[radius=1.25pt];
+\draw[black!75] (0,0)--(-.355,-.165);
+\node at (-.43,-.18) {$p$};
+\fill (A) circle[radius=1.4pt] node[left,inner sep=2.5pt] {$A$};
+\fill (Y) circle[radius=1.4pt] node[above right,inner sep=2pt] {$Y$};
+\fill (Z) circle[radius=1.4pt] node[below right,inner sep=2pt] {$Z$};
+\end{scope}
+\begin{scope}[shift={(8.75cm,0)},x=2.12cm,y=2.12cm]
+\node at (-1.59,1.19) {(b)};
+\pgfmathsetmacro{\rp}{sqrt(1.01*1.01+.18*.18)}
+\pgfmathsetmacro{\rq}{sqrt(1.01*1.01+.24*.24)}
+\coordinate (A) at ({-.18-\rp},0);
+\coordinate (B) at ({.24+\rq},0);
+\coordinate (Y) at (0,1.01);
+\coordinate (Z) at (0,-1.01);
+\coordinate (p) at (-.18,0);
+\coordinate (q) at (.24,0);
+\draw[sea,thick,dashed] (p) circle[radius=\rp];
+\draw[clay,thick,dashed] (q) circle[radius=\rq];
+\draw[sea] (Y)--(A)--(Z);
+\draw[clay] (Y)--(B)--(Z);
+\draw (Y)--(Z);
+\draw[black!55,dotted] (A)--(B);
+\fill (Y) circle[radius=1.4pt] node[above] {$Y$};
+\fill (Z) circle[radius=1.4pt] node[below] {$Z$};
+\fill (A) circle[radius=1.4pt] node[left] {$A$};
+\fill (B) circle[radius=1.4pt] node[right] {$B$};
+\fill[sea] (p) circle[radius=1.4pt] node[above left,inner sep=2pt] {$p$};
+\fill[clay] (q) circle[radius=1.4pt] node[above right,inner sep=2pt] {$q$};
+\fill (0,0) circle[radius=1pt];
+\node[fill=white,inner sep=1pt] at (0,.21) {$o$};
+\draw[sea,thick] (p)--(0,0);
+\draw[clay,thick] (q)--(0,0);
+\draw[sea] (-.09,0)--(-.31,-.31) node[below,inner sep=1pt] {$H_p$};
+\draw[clay] (.12,0)--(.34,-.31) node[below,inner sep=1pt] {$H_q$};
+\end{scope}
+\end{tikzpicture}

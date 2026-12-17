@@ -1,0 +1,30 @@
+name = "saturation"
+defaultTargets = ["SaturationProofs"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "SaturationProofs"
+roots = [
+  "SaturationProofs",
+  "BarrierSoundness.Contact",
+  "DeadVoidPenalty",
+  "FederTail6Disk",
+  "SingleOrientationAndHoleBarrier",
+  "SoftShelteringPoissonRain",
+  "SoftShelteringExtensions.Endpoint",
+  "SoftShelteringTheory.Collisions",
+]
+globs = [
+  "SaturationProofs",
+  "BarrierSoundness.Contact",
+  "DeadVoidPenalty",
+  "FederTail6Disk",
+  "SingleOrientationAndHoleBarrier.*",
+  "SoftShelteringPoissonRain.+",
+  "SoftShelteringExtensions.Endpoint",
+  "SoftShelteringTheory.Collisions",
+]

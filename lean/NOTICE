@@ -1,0 +1,17 @@
+From Local Decisions to Saturation in Random Sequential Adsorption
+Yiming He, Department of Physics, City University of Hong Kong
+
+The original formalization and its accompanying documentation are licensed
+under the Apache License, Version 2.0.
+
+The following three files include excerpts that retain their original notice.
+
+    SingleOrientationAndHoleBarrier.lean
+    DeadVoidPenalty.lean
+    FederTail6Disk.lean
+
+    Copyright (c) 2026 PHY4217 ZG01 RSA FYP.
+
+Lean, Mathlib and their dependencies are obtained separately under their
+own licenses. The Lean Mathematical Library is the work of the mathlib
+Community. The MIT notice for Cli credits mhuisi, 2021.

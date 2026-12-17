@@ -1,0 +1,56 @@
+
+\begin{tikzpicture}[font=\fontsize{11.1bp}{12.8bp}\selectfont,line width=.5pt,line join=round]
+\definecolor{sea}{HTML}{126672}
+\definecolor{clay}{HTML}{A5451B}
+% Unit exclusion radius. At y=.6 a disk cuts a chord of length 1.6.
+\begin{scope}[x=1.20cm,y=1.20cm]
+\node at (-.53,1.93) {(a)};
+\draw[sea,fill=sea!10] (.60,.60) circle[radius=1];
+\draw[clay,thick] (1.8,.60) circle[radius=1];
+\fill[sea] (.60,.6) circle[radius=1.45pt] node[above] {$y_1$};
+\fill[clay] (1.8,.6) circle[radius=1.45pt] node[above] {$y_2$};
+\draw[black!60,line width=1.4pt] (0,0)--(3.4,0);
+\draw[sea,line width=1.7pt] (0,0)--(1.4,0);
+\draw[clay,line width=1.7pt] (1.4,0)--(2.6,0);
+\foreach \i in {0,1.4,2.6,3.4}{\draw (\i,-.070)--(\i,.070);}
+\node at (3.11,.24) {$U$};
+\draw[|-|] (.6,1.79)--(1.8,1.79)
+ node[midway,fill=white,inner sep=1.5pt] {$1.2$};
+\end{scope}
+\begin{scope}[shift={(5.9cm,-.26cm)},x=1.25cm,y=1.04cm]
+\node at (-.58,2.48) {(b)};
+\fill[sea!20] (0,0)--(3.4,0)--(3.4,2.24)--(2.6,2.24)
+ --(2.6,1.22)--(1.4,1.22)--(1.4,.57)--(0,.57)--cycle;
+\fill[clay!21] (1.4,1.22) rectangle (2.6,2.24);
+\draw[dashed] (0,2.24)--(3.4,2.24);
+\draw[black!55,densely dotted] (0,1.22)--(1.4,1.22);
+\draw[sea,thick] (0,.57)--(1.4,.57)--(1.4,1.22)
+ --(2.6,1.22)--(2.6,2.24)--(3.4,2.24);
+\draw[clay,thick,dashed] (1.4,1.22)--(1.4,2.24)--(2.6,2.24);
+\fill[clay] (1.89,1.71) circle[radius=1.55pt];
+\draw[->] (0,0)--(0,2.62) node[right] {$t$};
+\draw[->] (0,0)--(3.66,0);
+\node at (1.7,-.21) {$U$};
+\foreach \t/\z in {.57/s_1,1.22/s_2,2.24/\xi}{
+ \draw (0,\t)--(-.06,\t) node[left,inner sep=1.5pt] {$\z$};}
+\node[text=sea] at (2.49,.52) {empty};
+\end{scope}
+\begin{scope}[shift={(12.05cm,.43cm)},x=.99cm,y=.99cm]
+\node at (-.97,1.90) {(c)};
+\fill[clay!15] (.6,.6) circle[radius=1];
+\fill[clay!15] (1.8,.6) circle[radius=1];
+\fill[sea!15] (-1,-1.04) rectangle (4.4,1.04);
+\draw[sea] (-1,-1.04) rectangle (4.4,1.04);
+\draw[clay] (.6,.6) circle[radius=1];
+\draw[clay] (1.8,.6) circle[radius=1];
+\fill[white,draw=black] (0,-.04) rectangle (3.4,.04);
+\fill (.6,.6) circle[radius=1.35pt];
+\fill (1.8,.6) circle[radius=1.35pt];
+\node at (.43,.36) {$s_1$};
+\node at (1.98,.36) {$s_2$};
+\node at (3.68,.53) {$V_0$};
+\node at (1.60,-.68) {deadline $s_2$};
+\node[text=clay] at (3.25,1.61) {$U_X$};
+\draw[clay,->] (2.95,1.58)--(2.34,1.25);
+\end{scope}
+\end{tikzpicture}

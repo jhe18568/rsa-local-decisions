@@ -1,0 +1,52 @@
+\begin{tikzpicture}[font=\fontsize{11.1bp}{12.8bp}\selectfont,line width=.5pt,line join=round]
+\definecolor{sea}{HTML}{126672}
+\definecolor{clay}{HTML}{A5451B}
+\begin{scope}[x=2.10cm,y=2.10cm]
+\node at (-1.04,1.46) {(a)};
+\foreach \i in {-1,1}{
+  \draw[clay,fill=clay!7,thick] (\i*.5,.8) circle[radius=.5];
+  \draw[black!70,densely dashed] (\i*.4,0)--(\i*.484375,.8);
+  \fill[sea] (\i*.4,0) circle[radius=.015625];
+  \fill[clay] (\i*.484375,.8) circle[radius=.015625];
+  \fill (\i*.5,.8) circle[radius=.009];
+}
+\draw[black!70,densely dashed] (-.38,0)--(.38,0);
+\fill (0,0) circle[radius=.018] node[below] {$z$};
+\node at (-.4,-.13) {$c_-$};
+\node at (.4,-.13) {$c_+$};
+\node at (-.49,1) {$h_-$};
+\node at (.49,1) {$h_+$};
+\draw[<->] (-.484375,1.455)--(.484375,1.455)
+ node[pos=.5,fill=white,inner sep=1pt] {$g_-$};
+\end{scope}
+\begin{scope}[shift={(6.1cm,1.23cm)},x=1.69cm,y=.70cm]
+\node at (-1.6,2.63) {(b)};
+\fill[black!10] (-1,-2)--(1,0)--(-1,0)--cycle;
+\fill[clay!25] (-1,0)--(1,2)--(1,0)--cycle;
+\draw[clay,thick] (-1,0)--(1,2);
+\draw[black!65,thick] (-1,-2)--(1,0);
+\draw (-1,-2) rectangle (1,2);
+\draw[densely dashed] (-1,0)--(1,0);
+\fill[clay] (-1,0) circle[radius=1.6pt];
+\foreach \i/\k in {-1/{g_-},0/1,1/{g_+}}{
+  \draw (\i,-2)--(\i,-2.18) node[below,inner sep=1.5pt] {$\k$};}
+\foreach \i/\k in {-2/{1-4r},0/1,2/{1+4r}}{
+  \draw (-1,\i)--(-1.055,\i) node[left,inner sep=1pt] {$\k$};}
+\node at (-1,2.47) {$s$};
+\node at (1.17,-2) {$g$};
+\node[text=clay] at (.36,.6) {fit};
+\node at (-.42,-.69) {overlap};
+\end{scope}
+\begin{scope}[shift={(9.7cm,-.17cm)},x=1.31cm,y=2.80cm]
+\node at (-.54,1.17) {(c)};
+\draw (0,0) rectangle (4,1);
+\foreach \i in {0,...,4}{\draw (\i,0)--(\i,-.03) node[below,inner sep=1pt] {$\i$};}
+\foreach \i in {0,0.5,1}{\draw (0,\i)--(-.06,\i) node[left,inner sep=1pt] {$\i$};}
+\draw[black!25] (0,.5)--(4,.5);
+\draw[sea,very thick] plot[domain=0:4,samples=100] (\x,{(2*exp(-\x)+exp(-4*\x))/3});
+\draw[clay,very thick,dashed] plot[domain=0:4,samples=100] (\x,{exp(-2*\x)});
+\draw[sea,very thick] (1.35,.79)--(2,.79) node[right] {$\Pr_{g_-}(G_T)$};
+\draw[clay,very thick,dashed] (1.35,.62)--(2,.62) node[right] {$\Pr_{g_+}(A_T)$};
+\node at (4.23,0) {$\tau$};
+\end{scope}
+\end{tikzpicture}

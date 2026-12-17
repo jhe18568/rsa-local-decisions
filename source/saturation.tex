@@ -1,0 +1,3548 @@
+% Compile with pdfLaTeX and BibTeX. The reference edition uses the
+% Springer Nature journal template (December 2024, numerical math/physics).
+% Install the original class and style as described in README.txt.
+\newif\ifSNtemplate
+\IfFileExists{sn-jnl.cls}{\SNtemplatetrue}{\SNtemplatefalse}
+\ifSNtemplate
+  \documentclass[pdflatex,oneside,sn-mathphys-num]{sn-jnl}
+\else
+  % Offline reading copy for a TeX installation without the publisher class.
+  \documentclass[oneside,fleqn]{article}
+  \usepackage{geometry}
+  \usepackage{amsthm}
+  \usepackage[numbers,sort&compress]{natbib}
+  \usepackage[title]{appendix}
+  \usepackage{hyperref}
+  \bibliographystyle{unsrtnat}
+  \typeout{Standalone reading copy. For the reference edition install sn-jnl.}
+\fi
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfgentounicode=1
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{braceleftbigg}{007B}
+\pdfglyphtounicode{bracerightbigg}{007D}
+\pdfglyphtounicode{floorleftbig}{230A}
+\pdfglyphtounicode{floorrightbig}{230B}
+\pdfglyphtounicode{uniontext}{22C3}
+\pdfglyphtounicode{uniondisplay}{22C3}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{barex}{007C}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+% Single-sided preprint. The page number is the only running element.
+\geometry{reset,a4paper,twoside=false,reversemp=false,bindingoffset=0pt,
+  left=30mm,right=30mm,top=26mm,bottom=30mm,nohead,footskip=14mm}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx,tikz,booktabs}
+\usepackage[protrusion=false]{microtype}
+\usepackage{etoolbox,needspace,bookmark}
+\definecolor{refblue}{HTML}{184976}
+\hypersetup{colorlinks,linkcolor=refblue,citecolor=refblue,urlcolor=refblue,
+  bookmarksnumbered=true,bookmarksopen=false,
+  pdftitle={From Local Decisions to Saturation in Random Sequential Adsorption},
+  pdfauthor={Yiming He},pdfsubject={Preprint}}
+
+\makeatletter
+\newcommand{\ps@preprint}{%
+  \let\@oddhead\@empty\let\@evenhead\@empty
+  \def\@oddfoot{\normalfont\fontsize{10bp}{12bp}\selectfont\hfil\thepage\hfil}%
+  \let\@evenfoot\@oddfoot}
+\renewcommand{\normalsize}{%
+  \@setfontsize\normalsize{11bp}{14bp}%
+  \abovedisplayskip=10pt plus 2pt minus 2pt
+  \belowdisplayskip=\abovedisplayskip
+  \abovedisplayshortskip=4pt plus 2pt
+  \belowdisplayshortskip=6pt plus 2pt minus 1pt
+  \let\@listi\@listI}
+\normalsize
+\setlength{\parindent}{1.45em}
+\ifSNtemplate
+  \renewcommand{\Titlefont}{\normalfont\fontsize{17bp}{20bp}\selectfont\bfseries\centering}
+  \renewcommand{\Authorfont}{\normalfont\fontsize{12bp}{15bp}\selectfont\centering}
+  \renewcommand{\addressfont}{\normalfont\fontsize{10bp}{12.6bp}\selectfont\centering}
+  \renewcommand{\abstractfont}{\normalfont\fontsize{10.25bp}{13bp}\selectfont
+    \leftskip=15pt\rightskip=15pt\parfillskip=0pt plus 1fil}
+  \renewcommand{\abstractheadfont}{\normalfont\fontsize{11bp}{13bp}\bfseries\selectfont\centering}
+  \renewcommand{\figurecaptionfont}{\normalfont\fontsize{9.5bp}{11.8bp}\selectfont}
+  \renewcommand{\tablecaptionfont}{\figurecaptionfont}
+  \renewcommand{\tablebodyfont}{\normalfont\fontsize{10bp}{12bp}\selectfont}
+  % Use a single correspondence line for this sole author.
+  \patchcmd{\@@address}{#2.\par}{#2\par}{}{}
+  \patchcmd{\@maketitle}{\vskip21pt}{\vskip0pt}{}{}
+  \patchcmd{\@maketitle}{\vskip20pt}{\vskip1pt}{}{}
+  \patchcmd{\@maketitle}{\vskip24pt}{\vskip3pt}{}{}
+  \patchcmd{\@maketitle}{Corresponding author(s). E-mail(s): \corrauthemail}
+    {\mailaddress}{}{}
+  \patchcmd{\@maketitle}{\vskip24pt}{\vskip1pt}{}{}
+  \patchcmd{\@maketitle}{\vskip36pt}{\vskip22pt}{}{}
+\fi
+\makeatother
+% Use ordinary body size for long proofs.
+\let\articleproof\proof
+\let\endarticleproof\endproof
+\AtBeginDocument{\let\proof\articleproof\let\endproof\endarticleproof}
+\newtheoremstyle{statement}{8pt plus 2pt minus 1pt}{5pt plus 1pt}
+  {\itshape}{0pt}{\bfseries}{.}{.5em}{}
+\theoremstyle{statement}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\sQ}{\mathcal Q}
+\newcommand{\sP}{\mathcal P}
+\newcommand{\ok}{\operatorname{comp}}
+\newcommand{\ang}{\mathbb S^1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ddp}{\,\mathrm d\mu}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\done}{\unskip\nobreak\hfill\qedsymbol\par}
+\newcommand{\papername}{From Local Decisions to Saturation \mbox{in Random Sequential Adsorption}}
+\newcommand{\department}{Department of Physics}
+\newcommand{\university}{City University of Hong Kong}
+\newcommand{\mailaddress}{\href{mailto:yiminhe6-c@my.cityu.edu.hk}{yiminhe6-c@my.cityu.edu.hk}}
+
+% Keep the letter prefixes of the two alphanumeric page identifiers.
+% The math/physics style passes only digits to \bfpage and \blpage.
+\ifSNtemplate
+  \newcommand{\prefixPomeau}{L}
+  \newcommand{\prefixZachary}{P}
+  \newcommand{\bfpage}[1]{\pageletters#1}
+  \newcommand{\blpage}[1]{\pageletters#1}
+\fi
+\providecommand{\bibcommenthead}{}
+\newcommand{\PreBibitemsHook}{\raggedright}
+\newcommand{\doiurl}[1]{\href{https://doi.org/#1}{\mbox{https://doi.org/#1}}}
+\providecommand{\doi}[1]{\doiurl{#1}}
+
+% The adjacent vector sources and bibliography take precedence.
+% Their embedded copies support a single-file preview.
+\newif\ifneedsource
+\IfFileExists{layers.tex}{\needsourcefalse}{\needsourcetrue}
+\ifneedsource
+\begin{filecontents*}{layers.tex}
+\begin{tikzpicture}[font=\fontsize{7.45bp}{9.15bp}\selectfont, line width=.5pt]
+\definecolor{sea}{HTML}{126672}
+\definecolor{clay}{HTML}{A5451B}
+\begin{scope}[x=.66cm,y=.66cm]
+\node at (-2.45,2.25) {(a)};
+\filldraw[fill=black!6,draw=black!60] (0,0) circle[radius=2.5];
+\filldraw[fill=clay!20,draw=clay] (0,0) circle[radius=1.5];
+\filldraw[fill=sea!21,draw=sea] (0,0) circle[radius=.5];
+\node at (0,0) {$C$};
+\node at (0,1) {$H$};
+\node at (0,2) {$W$};
+\foreach \r/\k/\ink in {.5/1/sea,1.5/3/clay,2.5/5/black!75}{
+  \coordinate (edge) at (225:\r);
+  \draw[black!66,line width=.36pt] (edge)--(-2.56,0 |- edge)
+    node[left,text=black,inner sep=1.5pt] {$\k/2$};
+  \fill[\ink] (edge) circle[radius=1.05pt];
+}
+\end{scope}
+\begin{scope}[x=1.45cm,y=1.45cm,shift={(1.74,0)}]
+\node at (-.35,1.02) {(b)};
+\fill[black!6] (-.25,-.67) rectangle (2.5,.67);
+\begin{scope}
+\clip (-.25,-.67) rectangle (2.5,.67);
+\fill[clay!20] (0,0) circle[radius=1.5];
+\fill[sea!21] (0,0) circle[radius=.5];
+\end{scope}
+\draw[black!60] (-.25,0)--(2.5,0);
+\draw[sea,dashed,thick] (.3,0) circle[radius=.5];
+\draw[clay,dashed,thick] (1.1,0) circle[radius=.5];
+\draw[thick] (1.9,0) circle[radius=.5];
+\foreach \r/\k in {.3/c,1.1/x,1.9/y}{\fill (\r,0) circle[radius=.026] node[above] {$\k$};}
+\foreach \r/\k in {0/0,.5/0.5,1.5/1.5,2.5/2.5}{
+\draw (\r,-.67)--(\r,-.74) node[below,inner sep=2pt] {$\k$};}
+\fill (0,0) circle[radius=.033] node[below] {$z$};
+\end{scope}
+\end{tikzpicture}
+\end{filecontents*}
+\fi
+\IfFileExists{threshold.tex}{\needsourcefalse}{\needsourcetrue}
+\ifneedsource
+\begin{filecontents*}{threshold.tex}
+\begin{tikzpicture}[font=\fontsize{11.1bp}{12.8bp}\selectfont,line width=.5pt,line join=round]
+\definecolor{sea}{HTML}{126672}
+\definecolor{clay}{HTML}{A5451B}
+\begin{scope}[x=2.10cm,y=2.10cm]
+\node at (-1.04,1.46) {(a)};
+\foreach \i in {-1,1}{
+  \draw[clay,fill=clay!7,thick] (\i*.5,.8) circle[radius=.5];
+  \draw[black!70,densely dashed] (\i*.4,0)--(\i*.484375,.8);
+  \fill[sea] (\i*.4,0) circle[radius=.015625];
+  \fill[clay] (\i*.484375,.8) circle[radius=.015625];
+  \fill (\i*.5,.8) circle[radius=.009];
+}
+\draw[black!70,densely dashed] (-.38,0)--(.38,0);
+\fill (0,0) circle[radius=.018] node[below] {$z$};
+\node at (-.4,-.13) {$c_-$};
+\node at (.4,-.13) {$c_+$};
+\node at (-.49,1) {$h_-$};
+\node at (.49,1) {$h_+$};
+\draw[<->] (-.484375,1.455)--(.484375,1.455)
+ node[pos=.5,fill=white,inner sep=1pt] {$g_-$};
+\end{scope}
+\begin{scope}[shift={(6.1cm,1.23cm)},x=1.69cm,y=.70cm]
+\node at (-1.6,2.63) {(b)};
+\fill[black!10] (-1,-2)--(1,0)--(-1,0)--cycle;
+\fill[clay!25] (-1,0)--(1,2)--(1,0)--cycle;
+\draw[clay,thick] (-1,0)--(1,2);
+\draw[black!65,thick] (-1,-2)--(1,0);
+\draw (-1,-2) rectangle (1,2);
+\draw[densely dashed] (-1,0)--(1,0);
+\fill[clay] (-1,0) circle[radius=1.6pt];
+\foreach \i/\k in {-1/{g_-},0/1,1/{g_+}}{
+  \draw (\i,-2)--(\i,-2.18) node[below,inner sep=1.5pt] {$\k$};}
+\foreach \i/\k in {-2/{1-4r},0/1,2/{1+4r}}{
+  \draw (-1,\i)--(-1.055,\i) node[left,inner sep=1pt] {$\k$};}
+\node at (-1,2.47) {$s$};
+\node at (1.17,-2) {$g$};
+\node[text=clay] at (.36,.6) {fit};
+\node at (-.42,-.69) {overlap};
+\end{scope}
+\begin{scope}[shift={(9.7cm,-.17cm)},x=1.31cm,y=2.80cm]
+\node at (-.54,1.17) {(c)};
+\draw (0,0) rectangle (4,1);
+\foreach \i in {0,...,4}{\draw (\i,0)--(\i,-.03) node[below,inner sep=1pt] {$\i$};}
+\foreach \i in {0,0.5,1}{\draw (0,\i)--(-.06,\i) node[left,inner sep=1pt] {$\i$};}
+\draw[black!25] (0,.5)--(4,.5);
+\draw[sea,very thick] plot[domain=0:4,samples=100] (\x,{(2*exp(-\x)+exp(-4*\x))/3});
+\draw[clay,very thick,dashed] plot[domain=0:4,samples=100] (\x,{exp(-2*\x)});
+\draw[sea,very thick] (1.35,.79)--(2,.79) node[right] {$\Pr_{g_-}(G_T)$};
+\draw[clay,very thick,dashed] (1.35,.62)--(2,.62) node[right] {$\Pr_{g_+}(A_T)$};
+\node at (4.23,0) {$\tau$};
+\end{scope}
+\end{tikzpicture}
+\end{filecontents*}
+\fi
+\IfFileExists{pocket.tex}{\needsourcefalse}{\needsourcetrue}
+\ifneedsource
+\begin{filecontents*}{pocket.tex}
+\begin{tikzpicture}[font=\fontsize{11.35bp}{13.05bp}\selectfont,line width=.5pt,line join=round]
+\definecolor{sea}{HTML}{126672}
+\definecolor{clay}{HTML}{A5451B}
+% Model lengths in (a) and (b). The center o is the origin of each panel.
+\def\gap{0.015625}
+\def\inner{1.015625}
+\def\guard{1.25}
+\begin{scope}[x=1.02cm,y=1.02cm]
+\node at (-1.85,1.55) {(a)};
+\foreach \i in {0,120,240}{
+  \draw[sea,fill=sea!15] (\i:\inner) circle[radius=.5];
+  \fill[sea] (\i:\inner) circle[radius=1.2pt];
+}
+\foreach \i in {60,180,300}{
+  \draw[clay,fill=clay!12] (\i:\guard) circle[radius=.5];
+  \fill[clay] (\i:\guard) circle[radius=1.2pt];
+}
+\node[text=sea] at (1.02,.24) {$x_0$};
+\node[text=clay] at (.63,1.32) {$y_0$};
+\draw[dashed] (0,0) circle[radius=.5];
+\fill (.0625,0) circle[radius=1.2pt] node[below] {$z$};
+\end{scope}
+\begin{scope}[shift={(4.43cm,0)},x=1.02cm,y=1.02cm]
+\node at (-1.85,1.55) {(b)};
+\begin{scope}
+\clip (0,0) circle[radius=1.5];
+\foreach \i in {60,180,300}{
+  \fill[clay!29] (\i:\guard) circle[radius=1];
+}
+\foreach \i in {0,120,240}{
+  \fill[sea!20] (\i:\inner) circle[radius=1];
+}
+\foreach \i in {60,180,300}{
+  \draw[clay,densely dotted] (\i:\guard) circle[radius=1];
+  \fill[clay] (\i:\guard) circle[radius=1.2pt];
+}
+\foreach \i in {0,120,240}{
+  \draw[sea] (\i:\inner) circle[radius=1];
+  \fill[sea] (\i:\inner) circle[radius=1.2pt];
+}
+\end{scope}
+\draw (0,0) circle[radius=1.5];
+\draw[black!65,dashed] (0,0) circle[radius=.5];
+\draw[thick] (0,0) circle[radius=6*\gap];
+\draw (20:1.5)--(20:1.74) node[right,inner sep=1pt] {$3/2$};
+\draw (20:.5)--(20:.72) node[right,inner sep=1pt] {$1/2$};
+\end{scope}
+% Panel (c) uses s as the unit of length.
+\begin{scope}[shift={(8.92cm,0)},x=.255cm,y=.255cm]
+\node at (-7.4,6.2) {(c)};
+\begin{scope}
+\clip (0,0) circle[radius=6];
+\foreach \i in {0,120,240}{
+  \fill[sea!20] (\i:65) circle[radius=64];
+}
+\foreach \i in {0,120,240}{
+  \draw[sea] (\i:65) circle[radius=64];
+}
+\end{scope}
+\draw (0,0) circle[radius=6];
+\draw[black!75,dashed] (0,0) circle[radius=1];
+\fill (0,0) circle[radius=.9pt];
+\draw (0,0)--(-2.1,-1.95) node[below left,inner sep=1pt] {$o$};
+\fill (4,0) circle[radius=1.2pt] node[below] {$z$};
+\draw (.45,1.1)--(1.9,3.6) node[above right,inner sep=1pt] {$P$};
+\draw[|-|] (-1.9,-3.55)--(-.9,-3.55) node[midway,below] {$s$};
+\draw[->] (0,0)--(90:6) node[pos=.74,left] {$6s$};
+\end{scope}
+% The same central pocket in units of s, with z now at (32,0).
+\begin{scope}[shift={(13.35cm,0)},x=.612cm,y=.612cm]
+\node at (-3.08,2.58) {(d)};
+\begin{scope}
+\clip (0,0) circle[radius=2.5];
+\foreach \i in {0,120,240}{
+  \fill[sea!20] (\i:65) circle[radius=64];
+}
+\foreach \i in {0,120,240}{
+  \draw[sea] (\i:65) circle[radius=64];
+}
+\draw[black!75,dashed] (0,0) circle[radius=1];
+\draw[thick] (32,0) circle[radius=32];
+\fill[black] (0,0) circle[radius=.9pt];
+\filldraw[draw=sea,fill=sea!65] (.5,0) circle[radius=.25];
+\filldraw[draw=clay,fill=clay!55] (-.5,0) circle[radius=.25];
+\end{scope}
+\draw (0,0) circle[radius=2.5];
+\draw (.55,.15)--(1.45,.88) node[above,inner sep=1.5pt] {$P_+$};
+\draw (-.55,-.15)--(-1.27,-1.12) node[below,inner sep=1pt] {$P_-$};
+\draw[->] (1.2,0)--(2.1,0) node[midway,below,inner sep=2.5pt] {$e$};
+\end{scope}
+\end{tikzpicture}
+\end{filecontents*}
+\fi
+\IfFileExists{prefix.tex}{\needsourcefalse}{\needsourcetrue}
+\ifneedsource
+\begin{filecontents*}{prefix.tex}
+
+\begin{tikzpicture}[font=\fontsize{11.1bp}{12.8bp}\selectfont,line width=.5pt,line join=round]
+\definecolor{sea}{HTML}{126672}
+\definecolor{clay}{HTML}{A5451B}
+% Unit exclusion radius. At y=.6 a disk cuts a chord of length 1.6.
+\begin{scope}[x=1.20cm,y=1.20cm]
+\node at (-.53,1.93) {(a)};
+\draw[sea,fill=sea!10] (.60,.60) circle[radius=1];
+\draw[clay,thick] (1.8,.60) circle[radius=1];
+\fill[sea] (.60,.6) circle[radius=1.45pt] node[above] {$y_1$};
+\fill[clay] (1.8,.6) circle[radius=1.45pt] node[above] {$y_2$};
+\draw[black!60,line width=1.4pt] (0,0)--(3.4,0);
+\draw[sea,line width=1.7pt] (0,0)--(1.4,0);
+\draw[clay,line width=1.7pt] (1.4,0)--(2.6,0);
+\foreach \i in {0,1.4,2.6,3.4}{\draw (\i,-.070)--(\i,.070);}
+\node at (3.11,.24) {$U$};
+\draw[|-|] (.6,1.79)--(1.8,1.79)
+ node[midway,fill=white,inner sep=1.5pt] {$1.2$};
+\end{scope}
+\begin{scope}[shift={(5.9cm,-.26cm)},x=1.25cm,y=1.04cm]
+\node at (-.58,2.48) {(b)};
+\fill[sea!20] (0,0)--(3.4,0)--(3.4,2.24)--(2.6,2.24)
+ --(2.6,1.22)--(1.4,1.22)--(1.4,.57)--(0,.57)--cycle;
+\fill[clay!21] (1.4,1.22) rectangle (2.6,2.24);
+\draw[dashed] (0,2.24)--(3.4,2.24);
+\draw[black!55,densely dotted] (0,1.22)--(1.4,1.22);
+\draw[sea,thick] (0,.57)--(1.4,.57)--(1.4,1.22)
+ --(2.6,1.22)--(2.6,2.24)--(3.4,2.24);
+\draw[clay,thick,dashed] (1.4,1.22)--(1.4,2.24)--(2.6,2.24);
+\fill[clay] (1.89,1.71) circle[radius=1.55pt];
+\draw[->] (0,0)--(0,2.62) node[right] {$t$};
+\draw[->] (0,0)--(3.66,0);
+\node at (1.7,-.21) {$U$};
+\foreach \t/\z in {.57/s_1,1.22/s_2,2.24/\xi}{
+ \draw (0,\t)--(-.06,\t) node[left,inner sep=1.5pt] {$\z$};}
+\node[text=sea] at (2.49,.52) {empty};
+\end{scope}
+\begin{scope}[shift={(12.05cm,.43cm)},x=.99cm,y=.99cm]
+\node at (-.97,1.90) {(c)};
+\fill[clay!15] (.6,.6) circle[radius=1];
+\fill[clay!15] (1.8,.6) circle[radius=1];
+\fill[sea!15] (-1,-1.04) rectangle (4.4,1.04);
+\draw[sea] (-1,-1.04) rectangle (4.4,1.04);
+\draw[clay] (.6,.6) circle[radius=1];
+\draw[clay] (1.8,.6) circle[radius=1];
+\fill[white,draw=black] (0,-.04) rectangle (3.4,.04);
+\fill (.6,.6) circle[radius=1.35pt];
+\fill (1.8,.6) circle[radius=1.35pt];
+\node at (.43,.36) {$s_1$};
+\node at (1.98,.36) {$s_2$};
+\node at (3.68,.53) {$V_0$};
+\node at (1.60,-.68) {deadline $s_2$};
+\node[text=clay] at (3.25,1.61) {$U_X$};
+\draw[clay,->] (2.95,1.58)--(2.34,1.25);
+\end{scope}
+\end{tikzpicture}
+\end{filecontents*}
+\fi
+\IfFileExists{peaks.tex}{\needsourcefalse}{\needsourcetrue}
+\ifneedsource
+\begin{filecontents*}{peaks.tex}
+
+\begin{tikzpicture}[font=\fontsize{10.15bp}{11.85bp}\selectfont,line width=.51pt,line join=round]
+\definecolor{sea}{HTML}{126672}
+\definecolor{clay}{HTML}{A5451B}
+\begin{scope}[x=2.12cm,y=2.12cm]
+\node at (-1.45,1.19) {(a)};
+\coordinate (A) at (-1.08,0);
+\coordinate (Y) at (75:1.08);
+\coordinate (Z) at (-75:1.08);
+\begin{scope}
+\clip (-1.22,-1.16) rectangle (1.4,1.16);
+\foreach \i in {A,Y,Z}{\fill[sea!11] (\i) circle[radius=1];}
+\foreach \i in {A,Y,Z}{\draw[sea!70] (\i) circle[radius=1];}
+\end{scope}
+\draw[densely dashed] (0,0) circle[radius=1.08];
+\draw[black!62] (A)--(Y)--(Z)--cycle;
+\draw[clay,thick] (0,0)--(.279525,0);
+\draw[clay] (.23,0)--(.23,.05)--(.279525,.05);
+\draw[clay] (.14,0)--(.48,-.32) node[below,fill=sea!11,inner sep=1pt] {$k$};
+\draw (0,0)--(A);
+\node at (-.58,.125) {$1+h$};
+\fill (0,0) circle[radius=1.25pt];
+\draw[black!75] (0,0)--(-.355,-.165);
+\node at (-.43,-.18) {$p$};
+\fill (A) circle[radius=1.4pt] node[left,inner sep=2.5pt] {$A$};
+\fill (Y) circle[radius=1.4pt] node[above right,inner sep=2pt] {$Y$};
+\fill (Z) circle[radius=1.4pt] node[below right,inner sep=2pt] {$Z$};
+\end{scope}
+\begin{scope}[shift={(8.75cm,0)},x=2.12cm,y=2.12cm]
+\node at (-1.59,1.19) {(b)};
+\pgfmathsetmacro{\rp}{sqrt(1.01*1.01+.18*.18)}
+\pgfmathsetmacro{\rq}{sqrt(1.01*1.01+.24*.24)}
+\coordinate (A) at ({-.18-\rp},0);
+\coordinate (B) at ({.24+\rq},0);
+\coordinate (Y) at (0,1.01);
+\coordinate (Z) at (0,-1.01);
+\coordinate (p) at (-.18,0);
+\coordinate (q) at (.24,0);
+\draw[sea,thick,dashed] (p) circle[radius=\rp];
+\draw[clay,thick,dashed] (q) circle[radius=\rq];
+\draw[sea] (Y)--(A)--(Z);
+\draw[clay] (Y)--(B)--(Z);
+\draw (Y)--(Z);
+\draw[black!55,dotted] (A)--(B);
+\fill (Y) circle[radius=1.4pt] node[above] {$Y$};
+\fill (Z) circle[radius=1.4pt] node[below] {$Z$};
+\fill (A) circle[radius=1.4pt] node[left] {$A$};
+\fill (B) circle[radius=1.4pt] node[right] {$B$};
+\fill[sea] (p) circle[radius=1.4pt] node[above left,inner sep=2pt] {$p$};
+\fill[clay] (q) circle[radius=1.4pt] node[above right,inner sep=2pt] {$q$};
+\fill (0,0) circle[radius=1pt];
+\node[fill=white,inner sep=1pt] at (0,.21) {$o$};
+\draw[sea,thick] (p)--(0,0);
+\draw[clay,thick] (q)--(0,0);
+\draw[sea] (-.09,0)--(-.31,-.31) node[below,inner sep=1pt] {$H_p$};
+\draw[clay] (.12,0)--(.34,-.31) node[below,inner sep=1pt] {$H_q$};
+\end{scope}
+\end{tikzpicture}
+\end{filecontents*}
+\fi
+\IfFileExists{references.bib}{\needsourcefalse}{\needsourcetrue}
+\ifneedsource
+\begin{filecontents*}{references.bib}
+@article{Feder,
+  author = {Feder, J.},
+  title = {Random sequential adsorption},
+  journal = {J. Theor. Biol.},
+  volume = {87}, pages = {237--254}, year = {1980},
+  doi = {10.1016/0022-5193(80)90358-6}
+}
+@article{Penrose,
+  author = {Penrose, Mathew D.},
+  title = {Random parking, sequential adsorption, and the jamming limit},
+  journal = {Commun. Math. Phys.},
+  volume = {218}, pages = {153--176}, year = {2001},
+  doi = {10.1007/s002200100387}
+}
+@article{SPY,
+  author = {Schreiber, T. and Penrose, Mathew D. and Yukich, J. E.},
+  title = {Gaussian limits for multidimensional random sequential packing at saturation},
+  journal = {Commun. Math. Phys.},
+  volume = {272}, pages = {167--183}, year = {2007},
+  doi = {10.1007/s00220-007-0218-2}
+}
+@article{GP,
+  author = {Gloria, Antoine and Penrose, Mathew D.},
+  title = {Random parking, {Euclidean} functionals, and rubber elasticity},
+  journal = {Commun. Math. Phys.},
+  volume = {321}, pages = {1--31}, year = {2013},
+  doi = {10.1007/s00220-013-1725-y}
+}
+@article{ZT,
+  author = {Zhang, G. and Torquato, S.},
+  title = {Precise algorithm to generate random sequential addition of hard hyperspheres at saturation},
+  journal = {Phys. Rev. E},
+  volume = {88}, pages = {053312}, year = {2013},
+  doi = {10.1103/PhysRevE.88.053312}
+}
+@article{Zhang,
+  author = {Zhang, G.},
+  title = {Precise algorithm to generate random sequential adsorption of hard polygons at saturation},
+  journal = {Phys. Rev. E},
+  volume = {97}, pages = {043311}, year = {2018},
+  doi = {10.1103/PhysRevE.97.043311}
+}
+@misc{NB,
+  author = {Nguyen, Tien Viet and Baccelli, Fran{\c c}ois},
+  title = {On the generating functionals of a class of random packing point processes},
+  howpublished = {Preprint, arXiv:1311.4967},
+  year = {2013}, eprint = {1311.4967}, archivePrefix = {arXiv},
+  doi = {10.48550/arXiv.1311.4967}
+}
+@article{HW,
+  author = {Huber, Mark L. and Wolpert, Robert L.},
+  title = {Likelihood-based inference for {Mat\'ern} type-{III} repulsive point processes},
+  journal = {Adv. Appl. Probab.},
+  volume = {41}, pages = {958--977}, year = {2009},
+  doi = {10.1239/aap/1261669580}
+}
+@article{Rao,
+  author = {Rao, Vinayak and Adams, Ryan P. and Dunson, David B.},
+  title = {Bayesian inference for {Mat\'ern} repulsive processes},
+  journal = {J. R. Stat. Soc. Ser. B},
+  volume = {79}, pages = {877--897}, year = {2017},
+  doi = {10.1111/rssb.12198}
+}
+@article{Strong,
+  author = {Hujdurovi{\'c}, Ademir and Milani{\v c}, Martin and Ries, Bernard},
+  title = {Detecting strong cliques},
+  journal = {Discrete Math.},
+  volume = {342}, pages = {2738--2750}, year = {2019},
+  doi = {10.1016/j.disc.2019.06.010}
+}
+@article{Pomeau,
+  author = {Pomeau, Y.},
+  title = {Some asymptotic estimates in the random parking problem},
+  journal = {J. Phys. A Math. Gen.},
+  volume = {13}, pages = {L193--L196}, year = {1980},
+  doi = {10.1088/0305-4470/13/6/006}
+}
+@article{Swendsen,
+  author = {Swendsen, Robert H.},
+  title = {Dynamics of random sequential adsorption},
+  journal = {Phys. Rev. A},
+  volume = {24}, pages = {504--508}, year = {1981},
+  doi = {10.1103/PhysRevA.24.504}
+}
+@article{SwendsenErratum,
+  author = {Swendsen, Robert H.},
+  title = {Erratum: {Dynamics} of random sequential adsorption},
+  journal = {Phys. Rev. A},
+  volume = {24}, pages = {3285}, year = {1981},
+  doi = {10.1103/PhysRevA.24.3285}
+}
+@article{Hinrichsen,
+  author = {Hinrichsen, Einar L. and Feder, Jens and J{\o}ssang, Torstein},
+  title = {Geometry of random sequential adsorption},
+  journal = {J. Stat. Phys.},
+  volume = {44}, pages = {793--827}, year = {1986},
+  doi = {10.1007/BF01011908}
+}
+@article{Ciesla,
+  author = {Cie{\'s}la, Micha{\l}},
+  title = {Scaling properties of the number of random sequential adsorption
+           iterations needed to generate saturated random packing},
+  journal = {J. Stat. Phys.},
+  volume = {166}, pages = {39--44}, year = {2017},
+  doi = {10.1007/s10955-016-1673-y}
+}
+@article{Coffman,
+  author = {Coffman, Jr., E. G. and Flatto, L. and Jelenkovi{\'c}, P. and Poonen, B.},
+  title = {Packing random intervals on-line},
+  journal = {Algorithmica},
+  volume = {22}, pages = {448--476}, year = {1998},
+  doi = {10.1007/PL00009233}
+}
+@article{Evans,
+  author = {Evans, J. W.},
+  title = {Random and cooperative sequential adsorption},
+  journal = {Rev. Mod. Phys.},
+  volume = {65}, pages = {1281--1329}, year = {1993},
+  doi = {10.1103/RevModPhys.65.1281}
+}
+@article{SL,
+  author = {Subashiev, Arsen V. and Luryi, Serge},
+  title = {Correlation effects in sequential energy branching: An exactly solvable model of {Fano} statistics},
+  journal = {Phys. Rev. E},
+  volume = {81}, pages = {021123}, year = {2010},
+  doi = {10.1103/PhysRevE.81.021123}
+}
+@article{Zachary,
+  author = {Zachary, Chase E. and Torquato, Salvatore},
+  title = {Hyperuniformity in point patterns and two-phase random heterogeneous media},
+  journal = {J. Stat. Mech.},
+  volume = {2009}, pages = {P12015}, year = {2009},
+  doi = {10.1088/1742-5468/2009/12/P12015}
+}
+
+@article{ST,
+  author = {Schaaf, P. and Talbot, J.},
+  title = {Kinetics of random sequential adsorption},
+  journal = {Phys. Rev. Lett.},
+  volume = {62}, pages = {175--178}, year = {1989},
+  doi = {10.1103/PhysRevLett.62.175}
+}
+@article{DWJ,
+  author = {Dickman, Ronald and Wang, Jian-Sheng and Jensen, Iwan},
+  title = {Random sequential adsorption: Series and virial expansions},
+  journal = {J. Chem. Phys.},
+  volume = {94}, pages = {8252--8257}, year = {1991},
+  doi = {10.1063/1.460109}
+}
+\end{filecontents*}
+\fi
+
+\begin{document}
+\setlength{\emergencystretch}{1em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\allowdisplaybreaks[0]
+\setlength{\intextsep}{11pt plus 2pt minus 1pt}
+\setlength{\belowcaptionskip}{3pt}
+\setlength{\abovecaptionskip}{5pt}
+\newcommand{\papersummary}{%
+When can a bare point already be counted toward the final coverage
+of an irreversibly deposited layer? We study continuum random sequential
+adsorption from an empty plane. A joint blocking test on the accepted
+particles decides whether the point is certain to be covered, certain to
+remain bare, or still open to both outcomes. For the undecided part we
+derive two nonnegative series indexed by the total number of accepted
+particles needed to establish a hit or a miss. Rejected proposals enter
+through exclusion volumes. Integrating out arrival times leaves geometric
+integrals determined by one particle. At any fixed observation time,
+including zero, the sums bracket the saturation probability.
+The width is the total probability mass left unassigned on
+undecided histories. It decreases to zero as the order grows. We separately bound
+the errors in computing the past. The void equation gives multipoint correlations.
+A summable covariance bound controls the variance per unit area up to saturation.
+For unit rods the mean time to decide a point's fate is three halves of
+the parking constant. For disks we obtain two-sided bounds of order
+$T^{-1}$ for the probability of indecision at time $T$ and of order
+$T^{-1/2}$ for the coverage still to come. Thus almost all of the
+missing coverage at late times is already certain.}
+
+\title{\papername}
+\ifSNtemplate
+  \articletype{}
+  \author*{\fnm{Yiming} \sur{He}}\email{\mailaddress}
+  \affil{\orgdiv{\department}, \orgname{\university}}
+  \abstract{\papersummary}
+  \maketitle
+\else
+  \author{Yiming He\\[4pt]\small\department, \university\\\small\mailaddress}
+  \date{}
+  \maketitle
+  \begin{abstract}\papersummary\end{abstract}
+\fi
+\pagestyle{preprint}
+\thispagestyle{preprint}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\AtBeginEnvironment{theorem}{\Needspace{10\baselineskip}}
+\AtBeginEnvironment{lemma}{\Needspace{7\baselineskip}}
+
+\section{How much of the final layer is already known?}
+
+Suppose we are given only the shape of one particle and a rule
+for dropping copies on an empty plane. Can we predict the
+coverage at saturation, with a bound on what is still unknown,
+before observing a single landing?
+
+A particle lands at a random position and orientation. If it fits,
+it stays forever. Otherwise it disappears. At late times a particle
+may have to land in a very small opening to fit. The wait can be
+long even when every possible landing in that opening covers the
+same marked point. It matters whether a particle landing elsewhere
+can destroy the opportunity.
+
+Mark a point $z$ before deposition begins. Write $\theta_z(T)$ for
+the probability of coverage by time $T$ and $\Delta_z(T)$ for
+$\theta_z(\infty)-\theta_z(T)$. Among histories in which $z$ is
+bare, separate those in which future coverage is certain ($G_T$)
+from those in which both outcomes are possible ($A_T$). Throughout,
+certainty means probability one under independent continuation.
+Then
+\begin{equation}
+ 0\le \Delta_z(T)-\Prob(G_T)\le \Prob(A_T).
+ \label{eq:physical}
+\end{equation}
+For disks on the plane we will prove that the ratio of the
+right side to the coverage still to come is of order $T^{-1/2}$.
+The result quantifies how much one gains by counting certain
+future hits in addition to the particles already on the surface.
+
+To narrow the interval we can wait longer or keep $T$ fixed
+and integrate possible continuations. In the second case let
+$n$ be a limit on the number of later
+accepted particles used to explain the outcome. On a given
+snapshot, let $E_n$ be the mass left over after accounting for
+the two outcomes to order $n$. We construct the integrals so that
+the width of the interval for the final coverage is exactly
+\begin{equation}
+ \mathcal W(T,n)=\E[\ind_{A_T} E_n],\qquad
+ \mathcal W(T,0)=\Prob(A_T).
+ \label{eq:master}
+\end{equation}
+Both limits $\mathcal W(T,n)\to0$ as $n\to\infty$ at fixed $T$
+and $\mathcal W(T,0)\to0$ as $T\to\infty$ hold. At $T=0$ the
+series starts with the geometry of a single particle on an empty
+surface. At positive $T$ only the unresolved part of the sample
+space needs further integration. The formula concerns the exact
+law of the snapshot. Errors in that law are accounted for separately.
+
+\subsection{Relation to other descriptions of adsorption}
+
+The kinetics of random sequential adsorption (RSA) have long
+been described through empty regions and hierarchies of
+configuration probabilities \cite{Feder,Evans}. Expansions
+of the adsorption rate in powers of coverage or time give
+access to the early kinetics \cite{ST,DWJ}.
+For Poisson input, the generating functional of the retained process
+obeys an evolution equation \cite{NB}. Setting its test function
+to zero on a target and one elsewhere gives the void probability
+used here. The joint density of retained particles and their times
+can also be expressed through the spacetime region excluded to
+later proposals, as in the Mat\'ern type-III likelihood
+\cite{HW,Rao}. The void equation gives us the first hit. The exclusion volume
+lets us integrate the history that made that hit possible.
+
+Our recursion uses a different ordering of the integration. For
+each target it takes the shortest chronological list of accepted
+neighbors sufficient to account for the proposals in that target.
+The density of this list is another void probability, with new
+local deadlines. The differences that select the last necessary
+neighbor are nonnegative. A second expansion for the opposite
+outcome makes the missing mass observable even at infinite time.
+At saturation the order counts accepted particles instead of
+powers of time or coverage. The spatial integrals may require
+substantial computation.
+
+Spatial stabilization gives laws of large numbers, fluctuation
+results and thermodynamic limits for random parking
+\cite{Penrose,SPY,GP}. We use the same physical separation between
+early causal influence and late local saturation to give explicit
+error terms for integrated correlations. In particular, a choice
+of accuracy for the variance per unit area works for arbitrarily
+large observation windows. Algorithms for generating individual
+saturated packings \cite{ZT,Zhang} address a complementary question.
+Here the observation window sits in the unrestricted process.
+Its edge imposes no wall on the particles.
+
+\section{The process and its local geometry}
+\label{sec:model}
+
+\subsection{Which placements count?}
+
+The same piece of material can arrive at any position and angle. Let
+$K\subset\R^2$ be compact with nonempty interior $K^\circ$. Place the
+origin at the center of an interior disk of radius $\rho>0$ and choose
+$R$ with $K\subseteq\overline B(0,R)$. Put $d=2R$, an upper bound on both the diameter and the range of conflicts, and let $a=|K^\circ|$. A pose
+$p=(x,\phi)\in\R^2\times\ang$ occupies the open set
+$M_p=x+R_\phi K^\circ$, where $R_\phi$ is rotation by $\phi$.
+The input is a Poisson process of proposals with intensity
+\begin{equation}
+ \mu(\dd p)\dd t=\dd^2x\,\frac{\dd\phi}{2\pi}\dd t,\qquad t\ge0 .
+ \label{eq:rain}
+\end{equation}
+On the plane the pose domain $\Omega$ is the entire product. We also
+allow a Borel restriction $\Omega$, retaining just proposals in it.
+All pose sets and measures below are relative to that domain.
+
+Two poses conflict, written $p\sim q$, when $M_p\cap M_q\ne\varnothing$.
+Starting empty, accept a proposal unless it conflicts with an earlier
+accepted one. A hit means $z\in M_p$ for some accepted $p$.
+In particular, two covers of $z$ conflict. These conventions allow
+boundary contact. If $|\partial K|=0$, counting the closed material
+gives the same point probabilities and expected areas. Indeed the poses
+putting $z$ on a boundary have zero measure by translation at each angle,
+and a countable union of finite time intervals covers the entire rain.
+For a general $K$ we keep the interior convention throughout.
+
+Let $Y_T$ be the set of poses accepted at times strictly below $T$.
+At any one deterministic $T$, inclusion of the endpoint makes no
+difference almost surely. Set $Y_\infty=\bigcup_{n\ge1}Y_n$.
+Saturation here refers to the coverage of $Y_\infty$. A permissible
+placement confined to a set of measure zero may survive indefinitely.
+
+\subsection{Constructing the plane without a first arrival}
+
+A decision at a proposal needs only earlier proposals linked to it
+by chains of conflicts going backwards in time. Each step changes the
+center by at most $2R$, so we may use
+$E=4\pi R^2$ as a uniform bound on the measure of poses conflicting
+with any one pose. For a bounded set $U$ of poses and $T<\infty$ the
+expected number of descending chains of $n$ proposals starting in $U$
+before $T$ is at most
+\begin{equation}
+ \mu(U) E^{n-1} T^n/n! .
+ \label{eq:chain}
+\end{equation}
+To see the counting rule used here, restrict to a finite spacetime
+region containing all such chains. In the Poisson expansion for $k$
+points, summing over ordered choices of $n$ distinct points cancels
+$k!/(k-n)!$ against the denominator $k!$. The chosen points thus
+integrate against the product intensity, with an independent Poisson
+process for the rest. The time simplex supplies $T^n/n!$.
+This insertion argument will also be used for accepted points.
+
+The bound tends to zero. Local finiteness gives finite branching, so
+the ancestors form a finite set almost surely. Taking countably many
+bounded windows and integer times constructs all decisions consistently.
+In particular, for fixed $U,T$ the accepted history there agrees
+eventually with that from expanding finite input windows on the same
+rain. This gives measurable decisions as limits of finite sorts and
+comparisons. We will take the spatial limit at finite time.
+
+\subsection{Two layers of rivals}
+
+A proposal can close an opening directly, or it can prevent a rival
+from reaching the opening. To distinguish these effects put
+$B(S)=\{p\in\Omega:\exists q\in S,\ p\sim q\}$ and define
+\begin{align}
+ C&=\{p\in\Omega:z\in M_p\},\nonumber\\
+ H&= B(C)\setminus C,\qquad
+ W=C\cup H\cup B(H).
+ \label{eq:layers}
+\end{align}
+We call members of $C$ covers and members of $H$ rivals. A center in
+$C$ lies within $R$ of $z$, a center in $H$ within $3R$, and one in
+$W$ within $5R$. For an accepted configuration $Y$ define
+\begin{align}
+ F(Y)&=\Omega\setminus B(Y),\qquad V=C\cap F(Y),\nonumber\\
+ D&=H\cap F(Y),\qquad v=\mu(V).
+ \label{eq:live}
+\end{align}
+Thus $V$ consists of available covers and $D$ of available rivals.
+Both are determined by $Y\cap W$. The set $W$ suffices to
+\emph{read} the accepted configuration, although proposals from much
+farther away can affect which particles it contains.
+
+\begin{figure}[tbp]
+\centering
+\resizebox{.74\linewidth}{!}{\input{layers.tex}}
+\caption{\label{fig:layers}Observation region for disks of
+diameter one. (a) In center space the covers of the origin occupy a disk
+of radius $1/2$. Rivals extend out to radius $3/2$, and the observation
+region extends to $5/2$. Boundaries are immaterial to the shading.
+(b) Along a radius, $x$ would block the cover $c$. A particle at $y$,
+outside the rival region, can prevent $x$ from landing. The centers $c,x,y$ are at distances $0.3,1.1,1.9$ from $z$.
+Dashed circles show proposals and the solid circle an acceptance}
+\end{figure}
+
+The outer layer matters even for three small pose windows. Suppose
+their only conflicts between windows are $c\sim x$ and $x\sim y$,
+and only $c$ covers the point. If each window has positive measure
+and can accept at most one particle, an empty history leaves both
+outcomes possible. After $y$ alone lands, coverage is certain.
+The accepted configurations on $C\cup H$ are identical in these
+two histories. Figure~\ref{fig:layers} shows how disks realize this
+example with sufficiently small windows around the indicated centers.
+
+There is a finite bound on the size of a compatible group of rivals.
+Each rival intersects a cover, so its entire interior lies within
+distance $2d$ of $z$. Disjoint interiors give the bound
+\begin{equation}
+ M=\left\lfloor 4\pi d^2/a\right\rfloor .
+ \label{eq:cap}
+\end{equation}
+More generally, only finitely many particles can ever be accepted with
+centers in any given bounded region. Their disjoint interior disks
+lie in a bounded enlargement of that region.
+
+\subsection{A test for certainty}
+\label{sec:test}
+
+A single rival may suffice to prevent a hit. When several are needed,
+they must fit together while cutting off the remaining routes to the
+point. For a tuple
+$X=(p_1,\ldots,p_j)$ write $\ok(X)$ for pairwise compatibility and
+$B(X)$ for the union of its conflict sets. Consider the following
+volumes for $1\le j\le M$, evaluated at $Y=Y_T$,
+\begin{equation}
+ J_j(Y)=\int_{D^j}\ind_{\ok(X)}
+       \ind_{\{\mu(V\setminus B(X))=0\}}\dd\mu^j(X) .
+ \label{eq:joint}
+\end{equation}
+The inner test asks how much cover volume survives a proposed group. The
+outer integral asks how much freedom there is to place the group
+itself. The latter is an integral over \emph{all} its coordinates.
+
+These tests are measurable. The conflict relation is open in the
+ambient pose product since an interior intersection persists under
+small motions. An arbitrary union of its open sections is open,
+which gives relative Borel sets in Eq.~\eqref{eq:layers}. On each
+finite list representing $Y\cap W$, availability and compatibility
+are Borel predicates. Integrating first in the test cover and then
+in the tuple gives measurability by Tonelli's theorem. The resulting
+functions are invariant under permutations of the list.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.12}
+\caption{\label{tab:fates}Classification at $T$ under continued deposition. Definite outcomes hold with probability one.}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}cll@{}}
+\toprule
+Event & Test on the snapshot & Final state of $z$\\
+\midrule
+$I$ & A cover has landed & Covered\\
+$L$ & Bare and $v=0$ & Bare\\
+$G$ & $v>0$, every $J_j=0$ & Covered\\
+$A$ & $v>0$, some $J_j>0$ & Either possible\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:fates} defines the four events $I,L,G,A$ by their
+geometric tests. They partition the histories because $I$ implies
+$V$ is empty. We suppress the time subscript when it is clear.
+
+\begin{theorem}[Joint blocking]\label{th:fate}
+Fix $z$ and $T\ge0$. Given the history up to $T$, let $p_T$ be the
+probability of a new hit under independent continuation. Then
+\begin{align}
+ p_T=0 &\quad\Longleftrightarrow\quad v=0,\nonumber\\
+ p_T=1 &\quad\Longleftrightarrow\quad G,\nonumber\\
+ 0<p_T<1 &\quad\Longleftrightarrow\quad A .
+ \label{eq:fate}
+\end{align}
+This continuation gives a version of the conditional probability both
+given the proposal history and given just $Y_T$. With fresh Poisson input it holds for every fixed tie-free
+proposal history in $\Omega$ before $T$ that is finite in bounded
+windows and has finite causal ancestry.
+\end{theorem}
+
+\begin{proof}
+We first show that every bounded set eventually loses its
+available volume. Fix a bounded Borel set $U$ of poses. Only acceptances in $B(U)$ can
+change $U\cap F(Y_t)$. Their centers are bounded. By packing, the
+available set is eventually constant on each realization. Almost surely,
+\begin{equation}
+ \mu(U\cap F(Y_t))=0\quad\text{for all sufficiently large }t .
+ \label{eq:clear}
+\end{equation}
+Indeed, at a deterministic integer $n$, conditional on the past, the
+probability of no proposal in the currently available set for a
+further time $s$ is $\exp[-s\mu(U\cap F(Y_n))]$. If that set stays
+unchanged and has positive measure, any proposal there would be
+accepted and would remove at least its own pose. Let $s\to\infty$
+and take the countable union over $n$. This argument avoids using
+the last local acceptance time as a stopping time. It works also
+after any fixed admissible history by taking integers later than the
+cut.
+
+At a deterministic cut a null available set can receive no future
+proposal almost surely, and availability only decreases. Thus with
+$v_T$ denoting $v$ at $Y_T$,
+\begin{equation}
+ 0\le\theta_z(\infty)-\theta_z(T)
+       \le \Prob(v_T>0)\longrightarrow0 .
+ \label{eq:late}
+\end{equation}
+The upper bound counts both $G$ and $A$. Only the latter will remain
+as uncertainty about the outcome.
+
+For a prescribed past the accepted poses are permanent obstacles.
+Apply the finite ancestry argument to the fresh rain, testing each
+proposal also against these obstacles. This construction is measurable
+in the past and future, since each bounded ancestor set needs only
+finitely many local obstacle comparisons. Rejected proposals leave
+no trace in the rule. Integrating the new-hit indicator over the
+independent future gives a function of $Y_T$. Multiplication by any
+bounded measurable function of the proposal past and integration
+proves the conditional expectation identity by independence.
+Restriction to functions of $Y_T$ gives the second identity. On a
+history of probability zero the prescription specifies the version
+being used.
+
+If $v=0$, a new hit is impossible almost surely. If $v>0$, the event
+of exactly one proposal in $W$ in the next unit of time, with its
+pose in $V$, has probability $\ee^{-\mu(W)}v$. No proposal outside
+$W$ can block it. Conversely, if $J_j>0$, require exactly $j$
+proposals in $W$ in that time, whose time-ordered poses form a tuple
+counted in Eq.~\eqref{eq:joint}. This event has probability
+$\ee^{-\mu(W)}J_j/j!$. They are all accepted in any order, since
+none conflict with the past, each other, or any pose outside $W$.
+They leave at most a null set of covers. Independent continuation
+at $T+1$ gives a miss almost surely on this event.
+
+For necessity, suppose $v>0$ and there is a miss. By
+Eq.~\eqref{eq:clear} with $U=C$, almost surely the available cover
+volume eventually vanishes. Every reduction after $T$ comes from a future
+accepted rival in $D$. Together these rivals form a compatible tuple
+of size between one and $M$ eliminating almost all of $V$. For any
+fixed $s<\infty$, the expected number of ordered tuples of
+distinct proposals in the next $s$ units with the required geometry, before any
+selection, is $s^j J_j$ by the insertion rule. If all $J_j$ vanish,
+no such tuple occurs, even after taking the union over positive
+integer $s$. This proves Theorem~\ref{th:fate}.
+\end{proof}
+
+\subsection{The sharp guarantees}
+
+Let $X_\infty$ be the indicator of eventual coverage. For each
+deterministic time the tightest binary guarantees given the entire past
+are
+\begin{equation}
+ \ell_T=\ind_{I\cup G}\ \le X_\infty\le\
+ u_T=1-\ind_L,\qquad u_T-\ell_T=\ind_A .
+ \label{eq:sharp}
+\end{equation}
+Indeed, a past-measurable lower indicator can be one only where the
+conditional probability of eventual coverage is one. The upper
+indicator can be zero only where that probability is zero. This proves
+sharpness up to null events and gives Eq.~\eqref{eq:physical}.
+
+Almost surely $\ell_T$ increases weakly and $u_T$ decreases weakly
+for all $T$, meeting in finite time. For two fixed times $s<t$, a
+guarantee made at $s$ is still a valid past-measurable guarantee at
+$t$. Sharpness therefore gives the inequalities simultaneously for
+all rational pairs on a single event of probability one. There are
+only finitely many local acceptances in $W$. For the strict-past
+convention each positive time has the same local list as nearby
+times on its left, so rational pairs and time zero suffice. Finally
+Eq.~\eqref{eq:clear} eliminates both $G$ and $A$ in finite time
+almost surely. A meeting may have occurred much earlier on $G$.
+
+\subsection{The instant of decision}
+
+Let $D_z$ be the first time the accepted configuration decides
+the fate of $z$. To specify the instant of a jump we include a
+particle accepted at that instant. Write $\ell_t^+,u_t^+$ for
+the guarantees of Eq.~\eqref{eq:sharp} with this convention.
+A measurable definition using the original strict past is
+\begin{equation}
+ D_z=\inf\{q\in\mathbb Q_{\ge0}:\ell_q=u_q\},
+ \qquad \inf\varnothing=\infty .
+ \label{eq:decision}
+\end{equation}
+For each $t$, $\{D_z<t\}$ is the countable union of
+$\{\ell_q=u_q\}$ over nonnegative rationals $q<t$.
+Almost surely there
+are only finitely many changes in $W$, and the guarantees are
+monotone and eventually agree. At every $t$, the local list
+including time $t$ equals the strict past list for all sufficiently
+close rational times to its right. Thus the right-continuous
+guarantees first meet at $D_z<\infty$ and stay together. The
+strict past alone could exclude the acceptance deciding the outcome
+at $D_z$ itself.
+On this same event the decision agrees with $X_\infty$ by the
+guarantees at rational times. In particular $\{D_z>t\}$ is exactly
+the event $\{\ell_t^+<u_t^+\}$ on these paths. At each deterministic
+$T$ there is almost surely no proposal at $T$, giving
+\begin{equation}
+ \Prob(D_z>T)=\Prob(A_T).
+ \label{eq:undecided}
+\end{equation}
+
+\subsection{Targets that can be hit more than once}
+\label{sec:any}
+
+The same classification applies to the event of at least one
+acceptance in any bounded Borel target $C\subseteq\Omega$.
+This extension will allow two observation windows to be queried
+together. Use Eqs.~\eqref{eq:layers} and \eqref{eq:live} with
+that $C$. If all its reference positions are within radius $R_C$
+of a given center, rivals lie within radius $R_C+d$. Their
+interiors lie within radius $R_C+d+R$, which gives a finite
+packing bound in place of Eq.~\eqref{eq:cap}.
+
+Check $I$ first. A hit remains a hit even when a compatible
+target pose is still available. Only on $I^c$ apply the other
+three rows of Table~\ref{tab:fates}. The proof of
+Theorem~\ref{th:fate} on this event uses only the ability of a
+finite group of rivals to eliminate the remaining target.
+In particular, the event of two possible outcomes is contained
+in $\{I^c,v>0\}$. The latter has probability tending to zero by
+Eq.~\eqref{eq:clear}. The two layers that determine the class
+now have radius $R_C+2d$. For a null target, a hit has probability
+zero from the empty state.
+
+\begin{figure}[tbp]
+\centering
+\resizebox{1.00\linewidth}{!}{\input{threshold.tex}}
+\caption{\label{fig:pair}A joint block that exists only at contact.
+(a) At $g_-$ the four small filled circles show the center windows
+to scale. The large circles show the unique blocking pair in center
+coordinates. Segments join windows with unavoidable conflicts, and
+$z$ marks the target. (b) The attainable distance $s$ between upper
+centers runs from $g-2r$ to $g+2r$. Above $s=1$ there is room for a
+pair to move. Shading shows feasibility, with no probability weighting.
+(c) Exact probabilities for the two endpoint geometries. At $g_-$
+the probability of a bare origin equals the probability of a guaranteed future hit. At $g_+$
+the probability of an undecided origin is the gap between the mean guarantees. Time is measured in units of the mean waiting time in
+one window}
+\end{figure}
+
+\subsection{Two rivals at the contact threshold}
+\label{sec:example}
+
+The distinction between zero and positive volume can be seen with
+ordinary disks. Restrict centers of disks of diameter one to four
+closed circular windows of radius $r=1/64$, with all orientations
+allowed. Figure~\ref{fig:pair} shows the geometry. The window centers
+are
+\begin{equation}
+ c_\pm=(\pm 2/5,0),\qquad h_\pm=(\pm g/2,4/5)
+ \label{eq:centers}
+\end{equation}
+with $g_-=1-2r\le g\le 1+2r=g_+$. The target is the origin. This
+restricted input gives an exactly soluble example of the local test.
+
+Every pose in a lower window covers the origin, since $2/5+r<1/2$.
+The upper ones all miss. Each window accepts at most one disk, and
+the lower windows conflict throughout. Each upper disk blocks
+exactly the lower window on its own side. Indeed the distances
+between the corresponding window centers satisfy
+\begin{align*}
+ (g/2-2/5)^2+(4/5)^2 &< (1-2r)^2,\\
+ (g/2+2/5)^2+(4/5)^2 &> (1+2r)^2 .
+\end{align*}
+Both inequalities follow by checking the worst endpoint. Only the two upper disks can change their mutual
+compatibility as $g$ varies.
+
+At $g_-$ the maximum possible separation of these disks is one,
+achieved only by using the two outermost endpoints. The disks can
+touch without overlap there, killing both covers. Yet this pair
+has zero product measure, even allowing arbitrary rotations.
+Consequently $J_1=J_2=0$ at the empty state, and longer compatible
+tuples do not exist. The origin is certain to be covered. For
+$g>g_-$, moving both centers slightly inward from the endpoints
+still permits a distance strictly greater than one. Open
+neighborhoods of these positions give $J_2>0$, so a miss now has
+positive probability. At $g_+$ all pairs across the upper windows
+are compatible.
+
+The two endpoints also give a direct check of the time dependence.
+Put $\tau=\pi r^2 T$, so each window has unit rate in $\tau$.
+The density for the first arrival to occur in an upper window at
+$u$ is $2\ee^{-4u}$. At $g_-$ this leaves only the opposite
+lower window available, almost surely. Thus
+\begin{align}
+ \Prob_{g_-}(G_T)
+  &=\ee^{-4\tau}+\int_0^\tau 2\ee^{-4u}\ee^{-(\tau-u)}\dd u
+    \nonumber\\
+  &=\tfrac23\ee^{-\tau}+\tfrac13\ee^{-4\tau},\qquad
+    \Prob_{g_-}(A_T)=0 .
+ \label{eq:minus}
+\end{align}
+At $g_+$ an upper first arrival leaves the opposite upper and lower
+windows in an equal-rate race. Until that race ends, the outcome
+is undecided. Hence
+\begin{align}
+ \Prob_{g_+}(A_T)
+ &=\ee^{-4\tau}+\int_0^\tau 2\ee^{-4u}\ee^{-2(\tau-u)}\dd u
+    \nonumber\\
+ &=\ee^{-2\tau},\qquad \Prob_{g_+}(G_T)=0 .
+ \label{eq:plus}
+\end{align}
+A miss requires an upper arrival first and then an upper winner
+on the other side. Its probability is $1/4$. The terminal hit
+probabilities are therefore $1$ and $3/4$ respectively.
+Both refer to the origin under the four-window restriction.
+
+A narrow opening affects the tests in
+Eq.~\eqref{eq:joint} differently. In the inner one, a small
+\emph{positive} remnant invalidates that particular block. In the
+outer one, a small \emph{positive} volume of successful blocks
+invalidates a guarantee of coverage. Replacing either zero test
+by a small numerical threshold can reverse the conclusion.
+Correctly judging every collision in one finite rain would still
+leave these questions about unobserved placements open.
+
+A useful discrete comparison is the strong clique criterion
+\cite{Strong}. Suppose a finite partition into cells has complete
+conflict within each cell and either all or no conflicts between
+each pair of cells. For the point test suppose the covers form a union of cells. In the
+conflict graph of the available cells of positive mass, the remaining
+target vertices form a clique. When nonempty, this clique is
+\emph{strong} if it intersects every maximal independent set.
+
+Indeed, a maximal independent set missing the clique must contain
+a neighbor of every target vertex. Conversely, any independent
+set of exterior vertices with this property extends to a maximal
+independent set still missing the clique. Every such set can occur
+under RSA by having its cells arrive first. Each witness tuple
+carries the product of the cell masses. Thus the strong clique
+test gives exactly $G$ in this setting. The geometry at $g_+$
+has this form. At $g_-$ a graph connecting two windows only when
+every pair of their poses conflicts would permit the blocking pair.
+Its zero product volume is what restores certainty.
+
+\section{Two positive series for the two outcomes}
+\label{sec:positive}
+
+A rejected particle leaves only one piece of information. At its
+arrival some earlier acceptance had already blocked its pose.
+Integrating over such proposals replaces their coordinates by
+the volume of a spacetime region that must be empty. We first do
+this inside a target and then repeat the operation outside it.
+
+\subsection{A void probability with local deadlines}
+
+Use $\mathcal H$ for the following auxiliary probability. Let $U$
+be a bounded Borel test set of poses, and let $\DD$ be a disjoint
+Borel domain of proposals, possibly unbounded. Give each $q\in U$
+a measurable deadline $\xi(q)\in[0,u]$, allowing $u=\infty$.
+For a list $X$ of accepted poses with times write
+$\sigma_X(q)$ for the earliest time of a member conflicting with
+$q$, with value $\infty$ if none exists. Put
+\begin{align}
+ c_\xi(X)&=\int_U\min\{\xi(q),\sigma_X(q)\}\ddp(q),\nonumber\\
+ w_\xi(X)&=\ee^{-c_\xi(X)},\quad
+ \HH(\DD,U,\xi)=\E_{\DD} w_\xi(Y).
+ \label{eq:H}
+\end{align}
+Here $Y$ is the timed accepted list from the empty process in
+$\DD$ and $\exp(-\infty)=0$. A scalar deadline denotes a constant
+function. Given $Y$, release independent rain in $U$. The probability
+that every proposal before its own deadline has an earlier blocker
+in $Y$ is exactly $w_\xi(Y)$. The forbidden time interval above each
+$q$ starts at zero and ends at its first blocking time or deadline.
+The interpretation also follows by increasing finite cuts for
+infinite deadlines.
+
+In the original domain $\Omega$ put
+$Q(C,u)=\Prob(Y_u\cap C=\varnothing)$ and $B_x=B(\{x\})$.
+We obtain a separate integral for each possible outcome by time $u$,
+\begin{align}
+ p^-&=Q(C,u)=\HH(\Omega\setminus C,C,u),\nonumber\\
+ p^+&=\int_C\int_0^u \HH(\Omega\setminus K_x,K_x,t)
+                     \dd t\ddp(x),\nonumber\\
+ K_x&=C\cup B_x .
+ \label{eq:tworoots}
+\end{align}
+To miss, every proposal in $C$ before $u$ must be rejected.
+Deleting those proposals has no effect on the exterior process.
+Conversely, the first one without an earlier exterior blocker
+would be accepted. For a hit, insert the \emph{first} accepted
+target $(x,t)$ by the counting rule of Sect.~\ref{sec:model}.
+There must have been no acceptance in $K_x$ before $t$, which
+is also sufficient. All of $C$, including the part compatible with
+$x$, has deadline $t$. No restriction is imposed on later hits.
+This argument gives exactly one contribution per successful
+history. At $u=0$ the miss has unit mass. At finite times we
+recover the void hierarchy \cite{NB},
+\begin{equation}
+ -\partial_u Q(C,u)=\int_C Q(C\cup B_x,u)\ddp(x) .
+ \label{eq:hierarchy}
+\end{equation}
+The integrand is continuous in time since a new acceptance
+in a bounded set requires a proposal there.
+
+For a marked point on the unrestricted plane, $C\subseteq B_x$
+whenever $x$ covers the point. Translations and rotations
+preserve the rain, so the probability of an empty $B_x$ is
+the same for every $x$. For any reference pose $x_*$ we get
+\begin{equation*}
+ \theta(u)=a\int_0^u Q(B_{x_*},t)\dd t ,
+\end{equation*}
+using $\mu(C)=a$. Thus the increase in covered area per unit
+time is the particle area times the probability that one
+specified placement is still possible. This particular
+simplification fails for a union of two distant targets.
+The two sides of Eq.~\eqref{eq:tworoots} work in either case.
+
+\subsection{The shortest sufficient list of neighbors}
+
+Let $V_0\subseteq\DD$ be a bounded query window containing all
+members of $\DD$ that conflict with any pose in $U$. In this section
+$V_0$ is an exterior window, distinct from the available
+target $V$ of Eq.~\eqref{eq:live}. Consider pairwise compatible
+lists $X=((y_i,s_i))_{i=1}^m$ in $V_0$ with
+$0<s_1<\cdots<s_m<u$. Write $X^-$ for the list without the last
+member. Define
+\begin{align}
+ U_X&=V_0\cup(\DD\cap B(X)),\qquad
+ \DD_X=\DD\setminus U_X,\nonumber\\
+ \xi_X(q)&=\min\{s_m,\sigma_X(q)\},\qquad q\in U_X .
+ \label{eq:child}
+\end{align}
+$B(X)$ ignores the time marks. Use $s_m$ as the next horizon.
+With $\dd X=\prod_i\ddp(y_i)\dd s_i$
+and the indicated restrictions on the integral,
+\begin{align}
+ \HH(\DD,U,\xi)&=w_\xi(\varnothing)\nonumber\\
+ &\quad{}+\sum_{m\ge1}\int
+ \big[w_\xi(X)-w_\xi(X^-)\big]
+ \times\HH(\DD_X,U_X,\xi_X)\dd X .
+ \label{eq:recur}
+\end{align}
+The number of summands at this step is finite by packing.
+The increment is nonnegative because acceptance can only shorten
+the time during which rain must be absent (Fig.~\ref{fig:prefix}).
+
+\begin{figure}[tbp]
+\centering
+\resizebox{1.00\linewidth}{!}{\input{prefix.tex}}
+\caption{\label{fig:prefix}How the first two accepted neighbors
+can account for a void. (a) Section through the unit exclusion disks of two compatible
+centers $y_1,y_2$ at distance $0.6$ from the line and separated
+by $1.2$. Colors along the section of $U$ identify its first
+blocker.
+(b) Below the stepped boundary, rain would invalidate the proposed
+explanation. The orange strip must contain a proposal for the shortest
+sufficient list to end at $y_2$. (c) The next test $U_X$ contains the exterior query window
+$V_0$ and the protruding parts of both exclusion disks in
+$\DD$. The deadline is $s_1$ inside the first exclusion disk
+and $s_2$ elsewhere in $U_X$}
+\end{figure}
+
+\begin{proof}
+For a fixed exterior history telescope $w_\xi$ along the successive
+acceptances in $V_0$ up to $u$. The final value is $w_\xi(Y)$.
+An intermediate member with no immediate gain may affect the
+eligibility of later members. Only the gain from the \emph{last}
+member in each difference matters.
+
+It remains to calculate the density that $X$ is exactly the first
+$m$ acceptances in $V_0$. Insert its members into the Poisson input
+on $\DD$. In $\DD_X$ all proposals are compatible with $X$.
+Run this process alone. In $U_X$, every other proposal before
+$\xi_X(q)$ must have an earlier blocker from $\DD_X$. If this
+condition holds, any remaining proposal in $U_X$ before $s_m$ is
+blocked by a member of $X$ or by the exterior. All inserted members
+therefore succeed, and no competitor takes an earlier place in the
+list. Conversely, on the prefix event any other accepted pose
+before $s_m$ belongs to $\DD_X$. An acceptance outside $V_0$
+conflicting with a listed particle would either have prevented
+it or have been prevented by it. The first failure of the stated
+condition would thus invalidate the prefix. This comparison can
+be made on the finite ancestor sets of Sect.~\ref{sec:model}.
+It gives the density $\HH(\DD_X,U_X,\xi_X)$ by Eq.~\eqref{eq:H}.
+Time ordering has already fixed the labels, so there is no
+factorial. Taking expectations proves Eq.~\eqref{eq:recur}.
+\end{proof}
+
+The enlargement beyond $V_0$ in Eq.~\eqref{eq:child} detects
+earlier blockers just outside the window. The cut at $s_m$ leaves
+the process after the prefix unrestricted. Both features will
+matter when we count how far a term reads.
+
+\subsection{Convergence and the meaning of order}
+\label{sec:order}
+
+Equations~\eqref{eq:tworoots} and \eqref{eq:recur} specify a series
+by applying the same rule to each successive $\HH$. Each term ends
+with the empty-list weight of its last test. An order counts the
+\emph{total} number of listed accepted particles over all levels,
+including the inserted first hit on the positive side. Write
+$P_n^\pm(C,\Omega,u)$ for the sums through order $n$.
+Fix the choice of windows independently of $n$.
+
+\begin{theorem}[Positive expansion]\label{th:series}
+For a fixed particle as in Sect.~\ref{sec:model}, any bounded Borel
+target $C\subseteq\Omega$ and $0\le u\le\infty$, the successive
+windows below give
+\begin{align}
+ P_n^+ &\le 1-Q(C,u)\le 1-P_n^-,\nonumber\\
+ E_n&=1-P_n^+-P_n^-\downarrow0 .
+ \label{eq:gap}
+\end{align}
+Both sums increase to their respective probabilities. Each order
+requires finitely many integrals over poses only. Once the
+geometric volume coefficients are supplied, a term with $m$
+particles has at most $3m$ continuous coordinates. For disks
+with angle-independent domains and targets there are at most
+$2m$.
+\end{theorem}
+
+\begin{proof}
+The differences in Eq.~\eqref{eq:recur} have an event interpretation.
+For a successful test use the shortest prefix in $V_0$ that already
+blocks all relevant test proposals before their deadlines.
+Conditional on the exterior list, the mass of the empty choice
+is $w_\xi(\varnothing)$ and that of the choice ending at member $m$
+is $w_\xi(X)-w_\xi(X^-)$. These alternatives are disjoint. The
+next test checks the prefix itself, omitting the chosen labels
+from the ordinary rain in $U_X$. Its test region is disjoint from
+all preceding test regions. By the prefix argument, acceptances in
+the new exterior up to $s_m$ agree with those of the actual process
+there. Iteration selects actual accepted particles and strictly
+decreasing last times. The construction uses no restart at a
+random last time.
+
+Let the reference positions of $C$ lie in a disk of radius $R_C$.
+Use concentric windows. The initial test lies within radius
+$R_0=R_C$ for a miss and $R_0=R_C+d$ for a hit. At level $j$,
+starting at zero, intersect the current exterior with the disk of
+radius $R_0+(2j+1)d$, with all orientations. Then the next test
+lies within radius $R_0+(2j+2)d$. Its exterior lies outside the
+preceding query window's radial cutoff. In particular, the last
+particles of the nonempty levels belong to successive deterministic
+disjoint shells, starting with a disk. The same argument works
+with the first hit as origin if the corresponding initial disk
+contains its test.
+
+The proposal rates of these shells are bounded by $c(j+2)$
+for a finite $c$. For example, for unit disks and $R_0=3$ the
+first radius is 4 and $c=8\pi$ suffices. To find a descending
+chain before finite time $u$, take the latest raw proposal
+in each successive shell before the current time. This greedy
+choice leaves the most time for later steps. For a fixed initial test, shell independence bounds the
+probability of success with at least $k$ nonempty levels by
+\begin{equation}
+  (1+kq)(1-q)^k,\qquad q=\ee^{-cu}.
+ \label{eq:depth}
+\end{equation}
+Indeed, the backward gaps, stopping at zero, are bounded below
+by independent exponential waits of rates $2c,3c,\ldots$.
+The corresponding pure birth chain starts at two and has rate
+$c$ per individual. Substitution in its forward equations gives
+probability $(j+1)q^2(1-q)^j$ for $j$ births. Summing the tail
+gives Eq.~\eqref{eq:depth}. For a moving origin one applies
+this argument at fixed inserted first hit and integrates by the
+insertion formula.
+
+At infinite time, if there is a first nonempty level, its last
+time is finite by local packing. Almost surely there is no infinite
+descending chain below any positive integer cutoff. Taking this
+countable intersection first suffices for every finite first
+time. Thus every successful history on either side requires almost
+surely only finitely many levels, each with finitely many members.
+Disjointness and monotone convergence give Eq.~\eqref{eq:gap}.
+The next subsection eliminates the remaining time coordinates.
+\end{proof}
+
+For deterministic concentric
+windows, the event of a given sign and exact order $i$ depends
+only on the original rain within the respective radii
+\begin{align}
+ r_i^- &= R_C+2id,\qquad i\ge0,\nonumber\\
+ r_i^+ &= R_C+(2i-1)d,\qquad i\ge1 .
+ \label{eq:read}
+\end{align}
+For this statement use the fixed target center. A term has at most
+one nonempty level per particle after allowing for the first hit.
+The final empty choice still reads its full test region.
+To check sufficiency from the rain, start there and work backwards.
+At each level check the prescribed absences up to the new deadlines
+and that deleting the last label would invalidate the parent test.
+The argument for Eq.~\eqref{eq:child} then establishes the prefix
+for every admissible completion outside. Taking a countable union
+over possible labels in locally finite time slabs gives a measurable
+event. Its uniqueness follows from the shortest-prefix choice.
+This proves Eq.~\eqref{eq:read}, including the possibility of
+no label at all for a miss. For the positive side at order zero
+the mass is zero. The order restricts how many accepted particles are needed to
+account for this event. The plane itself can accept infinitely
+many particles.
+
+\subsection{Eliminating the clocks}
+\label{sec:eliminate}
+
+For fixed poses, sum over all strict total time orders consistent
+with each list and the successive cuts. Ties have zero volume.
+At saturation write $u_i$ for the positive gaps from time zero
+to the first label and between successive labels in a given order.
+Each test pose has a first blocking time or a deadline at a listed
+time or infinity. The terminal empty choice is included in this
+accounting. If a positive volume remains exposed forever, the
+term vanishes. Otherwise the product of the full void factors is
+$\exp(-\sum_i p_i u_i)$, where $p_i$ is the total still exposed
+measure during gap $i$.
+
+Removing the last label at a nonempty level $j$ would add a
+nonnegative cost $\sum_i d_{ji}u_i$ in that level's test region.
+If it would add infinite cost its difference already equals the
+full weight and that row is omitted. The time integrand is therefore
+\begin{equation}
+ \exp\Big(-\sum_i p_i u_i\Big)
+ \prod_j\Big(1-\exp\big(-\sum_i d_{ji}u_i\big)\Big).
+ \label{eq:product}
+\end{equation}
+A factor in the product requires at least one proposal in the
+region saved by the last label. Overlap within a region is counted
+only at first blocking. Distinct rows concern disjoint regions.
+
+Let $J$ be the rows still requiring a proposal. For $m$ clocks
+set $F_{m+1,J}=\ind_{\{J=\varnothing\}}$. Then the integral starting
+at gap $i$ is
+\begin{equation}
+ F_{i,J}=
+ \frac{F_{i+1,J}+\sum_{j\in J}d_{ji} F_{i,J\setminus\{j\}}}
+      {p_i+\sum_{j\in J}d_{ji}} .
+ \label{eq:clockrec}
+\end{equation}
+To see this, integrate the time to the first required proposal or
+the end of the gap. Before that instant all the rates in the
+denominator contribute to the survival factor. A first arrival in
+row $j$ removes that requirement. The gap endpoint is a time
+integration element with coefficient one. This explains the numerator
+and why no unit rate is added to the denominator. The desired
+value is $F_{1,J_{\rm all}}$. Zero rows give zero weight. In a
+nonzero term $p_i>0$ almost everywhere. Otherwise, extending gap
+$i$ to infinity preserves or increases every factor in the product
+and the integral is infinite. A positive-measure set of such poses
+would contradict the probability bound on the term by Tonelli's
+theorem. Exceptional null sets may be assigned zero.
+
+At finite horizon $u>0$ include one last interval up to $u$.
+On states $(i,J)$, $1\le i\le m+1$, put
+$-p_i-\sum_{j\in J}d_{ji}$ on the diagonal of a matrix $B$,
+$d_{ji}$ on the transition removing $j$, and 1 on the transition
+to the next interval when it exists. The matrix entry of
+$\exp(uB)$ from $(1,J_{\rm all})$ to $(m+1,\varnothing)$ integrates
+the time simplex. Expanding by the first transition gives exactly
+the preceding gap argument with a final survival interval.
+For $a_*\ge\max_i(-B_{ii})$ the series
+\begin{equation}
+ \ee^{-a_*u}\sum_{l=0}^L
+       \frac{u^l(B+a_*\mathrm{Id})^l}{l!}
+ \label{eq:matrix}
+\end{equation}
+increases entrywise to this matrix exponential. Here the maximum
+runs over states. The finite partial sums preserve the lower
+bounds. These clock reductions apply to Eq.~\eqref{eq:tworoots}
+and its descendants, whose deadlines are minima of label times
+and the horizon. An arbitrary function $\xi(q)$ in Eq.~\eqref{eq:H}
+need not have that form.
+
+\section{Integrating only the undecided histories}
+\label{sec:stop}
+
+The early particles can be treated as permanent obstacles. At a
+deterministic $T$ discard all future proposals outside
+$F_T=F(Y_T)$, since they are certain to fail. Given $Y_T$, the
+remaining input is a fresh Poisson process restricted to $F_T$.
+For a target $C$ with no previous hit, apply the positive series
+to $C\cap F_T$ in $F_T$ with infinite horizon. In this section
+$P_n^\pm$ and $E_n$ refer to this random residual problem.
+Set
+\begin{align}
+ g_n&=\ind_G+\ind_A P_n^+,\qquad
+ l_n=\ind_L+\ind_A P_n^-,\nonumber\\
+ i&=\ind_I,\qquad i+g_n+l_n+\ind_A E_n=1 .
+ \label{eq:allocation}
+\end{align}
+These are pose observables. Each is obtained by a finite sum of
+measurable integrals at fixed order, since membership in the
+residual domain is given by comparisons with the accepted poses.
+The deterministic radius needed for the accepted past is at most
+\begin{equation}
+ R_{\rm past}(n)=
+ \begin{cases}
+ R_C+2d,&n=0,\\
+ R_C+(2n+1)d,&n\ge1 .
+ \end{cases}
+ \label{eq:readpast}
+\end{equation}
+Indeed, one extra conflict range beyond Eq.~\eqref{eq:read}
+determines the residual domain there. Order zero uses the two
+layers of the local test. The continuation integrals use the full input domain.
+A wall at the edge of this reading region would change the law.
+
+\begin{theorem}[Continuation]\label{th:bridge}
+Let $p$ be the probability of at least one hit in $C$ by saturation and let
+$p_T^C=\Prob(I)$. Then
+\begin{align}
+ \E[i+g_n]&\le p\le1-\E l_n,\nonumber\\
+ \E g_n&\le p-p_T^C\le1-\E[i+l_n].
+ \label{eq:exact}
+\end{align}
+Both intervals have width $\mathcal W(T,n)$ in
+Eq.~\eqref{eq:master}. At each fixed $T\ge0$ the width decreases
+to zero as $n\to\infty$. At $n=0$ it decreases to zero as
+$T\to\infty$.
+\end{theorem}
+
+\begin{proof}
+On $A$, Eq.~\eqref{eq:gap} supplies lower bounds for both
+conditional probabilities. The other classes have the indicated
+certain outcomes. Average over the past and apply the partition
+in Eq.~\eqref{eq:allocation}. At order zero the empty choice for a
+miss has zero weight on $A$, since the available target has positive
+measure and the horizon is infinite. Thus $E_0=1$ there. The two
+limits follow from bounded convergence, Theorem~\ref{th:series}
+and Eq.~\eqref{eq:clear}.
+\end{proof}
+
+At $T=0$ one can start directly with Eq.~\eqref{eq:gap},
+including when the initial geometry already implies a certain hit.
+The local test in Eq.~\eqref{eq:allocation} can credit such a hit
+in full at once. At $n=0$, on the other hand, one recovers exactly
+the two guarantees of Eq.~\eqref{eq:sharp}. The order of the
+continuation need not track the age of the physical system.
+
+\subsection{The physical gap and three numerical errors}
+
+Suppose a bounded input window contains the past region in
+Eq.~\eqref{eq:readpast}. Let $e$ bound the chance that the accepted
+lists there differ under a coupling of the two rains. Let $\sQ$ be
+a nonnegative measure on accepted configurations dominated by the
+true snapshot law in the bounded window. It is used without
+normalization. Put $Z=\sQ[1]$ and take lower estimates $q_i,q_g,q_l$
+of $\sQ[i],\sQ[g_n],\sQ[l_n]$ with total loss $\eta$.
+Then
+\begin{align}
+ q_i+q_g-e&\le p\le 1-q_l+e,\nonumber\\
+ q_g-e&\le p-p_T^C\le 1-q_i-q_l+e .
+ \label{eq:interval}
+\end{align}
+Before clipping to $[0,1]$ the common width satisfies
+\begin{align}
+ w&=1-Z+\sQ[\ind_A E_n]+2e+\eta\nonumber\\
+  &\le \mathcal W(T,n)+(1-Z)+3e+\eta .
+ \label{eq:width}
+\end{align}
+Indeed, for any local observable $0\le f\le1$,
+domination and coupling give $\sQ[f]\le\E f+e$.
+Use this bound for each of \mbox{$i+g_n$}, $l_n$, $g_n$,
+\mbox{$i+l_n$} and $\ind_A E_n$.
+Combining event masses before comparison costs just one spatial
+error at each endpoint. The equality follows from
+Eq.~\eqref{eq:allocation}. The width $1-q_i-q_g-q_l+2e$ can be evaluated without knowing
+the exact physical gap. In particular, reducing $E_n$ at a fixed
+time grid cannot recover the missing time mass $1-Z$.
+
+\subsection{Computing the snapshot from empty input}
+
+To evaluate the intervals from the empty state, tile center space
+by half-open squares of side $\lambda>0$ such that
+\mbox{$\sqrt 2\lambda<2\rho$}, including all angles in each cell. All poses
+in one cell conflict because their interior disks overlap. Join
+distinct cells whenever their squares can come within $2R$ of one
+another, allowing surplus edges. For example, one may join all
+distinct index pairs at maximum coordinate distance at most
+$\lceil 2R/\lambda\rceil+1$. Denote a finite upper bound on the
+degree by $D_0\ge2$ and the number of root cells meeting the closed
+disk required by Eq.~\eqref{eq:readpast} by $J$. Use the cells within $r$ graph
+steps of the roots as $\Lambda_r$, and write $N_r$ for their number.
+Here and below $r$ counts layers of cells, independently of the
+radius in Sect.~\ref{sec:example}.
+
+Let $m=\lambda^2$ bound the pose mass in a cell, and put
+\begin{equation}
+ h_m(T)=\int_0^T\max_{0\le u\le m}u\ee^{-tu}\dd t .
+ \label{eq:h}
+\end{equation}
+For $l=r+2$, a choice of spatial error proved in
+Appendix~\ref{sec:space} is
+\begin{equation}
+ e_r=\min\left\{1,\ JD_0(D_0-1)^r
+              \frac{[2h_m(T)]^l}{l!}\right\}.
+ \label{eq:spatial}
+\end{equation}
+For the time integrals take $0<t_{\rm b}\le 1/E$. Split the time axis
+into $[0,t_{\rm b}]$, $[t_{\rm b},2t_{\rm b}]$, $[2t_{\rm b},4t_{\rm b}]$, and so on. Truncate
+at $T$ and divide each remaining positive-length band into $b$
+equal bins. Appendix~\ref{sec:time} constructs $\sQ$ by midpoint
+integration in these bins and proves
+\begin{equation}
+ 0\le 1-Z\le 3N_r/(8b^2).
+ \label{eq:time}
+\end{equation}
+
+\begin{theorem}[Stopping at a prescribed width]\label{th:stop}
+Assume exact spatial integration, or convergent rigorous lower
+sums for the three masses in Eq.~\eqref{eq:interval}. For any
+$\eps>0$ and fixed $T>0$ one reaches width at most $\eps$ in
+finitely many steps. The same holds at $T=0$ using only the two
+series, or with $n=0$ using a sequence of times tending to infinity.
+\end{theorem}
+
+\begin{proof}
+For increasing orders at fixed $T>0$, choose the roots anew
+from Eq.~\eqref{eq:readpast}. For each order take
+\begin{equation}
+ e_r\le\eps/10,\qquad
+ 3N_r/(8b^2)\le\eps/5,\qquad \eta\le\eps/5 .
+ \label{eq:choices}
+\end{equation}
+The factorial in Eq.~\eqref{eq:spatial} permits the first choice,
+after which $N_r$ is finite. With these budgets
+$w\le\mathcal W(T,n)+7\eps/10$. Theorem~\ref{th:bridge}
+proves termination, also for $n=0$ and increasing $T$.
+At $T=0$ use $e=0$, $Z=1$ and Theorem~\ref{th:series}.
+If the loss $\eta$ is only known to converge to zero, revisit
+each finite order at increasing precision, for example all
+orders through $j$ at refinement $j$. Stop on the observed
+width in Eq.~\eqref{eq:width}. The same interleaving applies
+to increasing times.
+\end{proof}
+
+For concreteness, the spatial assumption holds with semialgebraic
+data over the real algebraic numbers. Use finitely many bounded
+rational charts of the unit circle with the angular Jacobian,
+for example the half-angle tangent on two semicircles. Use computable time parameters and algebraic cell and
+spatial cutoff parameters. Intersection of interiors
+is expressed by an existential test. A semialgebraic set of
+poses or tuples has positive volume exactly when it contains
+an open ball in a full-dimensional chart. Real quantifier
+elimination thus decides both zero tests in Eq.~\eqref{eq:joint},
+including their dependence on the earlier positions. This also
+detects infinite exposures in Eq.~\eqref{eq:product}.
+
+To see why position sums converge, subdivide the finitely many
+bounded coordinate boxes for each term. On a trial box bracket
+each volume coefficient by integrating over a second grid of
+test poses. Count boxes certainly in the set for the lower
+volume and all boxes possibly in it for the upper volume.
+Semialgebraic boundaries are null in the joint coordinates,
+so for almost every list the two volumes converge by Fubini.
+The same box tests settle the discrete predicates almost
+everywhere. Bound smooth factors, including exponentials, by
+intervals. Credit zero where a required positive denominator
+has no positive lower bound or a predicate is undecided. By
+Eq.~\eqref{eq:clockrec} these lower estimates converge almost
+everywhere on terms of positive weight. Keeping the better
+lower estimate on each successive subdivision and applying
+monotone convergence proves the assertion. If used, the
+nonnegative partial sums in Eq.~\eqref{eq:matrix} can increase
+at the same time.
+
+This supplies a geometric construction under explicit hypotheses.
+The probability identities apply also to Borel data for which a
+zero test may be unavailable. Even for disks, order $m$ may
+require summing over permutations of $m$ times, with up to $2^m$
+subsets of requirements per order of the times. A small opening
+can make a volume denominator very small. Both the
+number of integrals and their conditioning matter in practice.
+
+\Needspace{8\baselineskip}
+\section{How much probability has been assigned?}
+\label{sec:numbers}
+
+\subsection{A finite check with two compatible targets}
+
+Consider seven equal-rate cells in a path, each excluding itself
+and its immediate neighbors. A hit at either endpoint counts.
+At each step use just the exterior neighbors of the current test
+for the query window. At infinite time from empty input the masses
+at orders one, two and three are
+\begin{equation}
+ \renewcommand{\arraystretch}{1.14}
+ \begin{array}{c|ccc}
+ i&1&2&3\\ \hline
+ P_i^+-P_{i-1}^+&2/3&1/9&5/63\\
+ P_i^--P_{i-1}^-&0&1/9&2/63 .
+ \end{array}
+ \label{eq:seven}
+\end{equation}
+For example, either endpoint can arrive first among itself,
+its neighbor and the other endpoint, giving $2/3$.
+For the first miss term that can be nonzero, both neighbors
+must beat their respective endpoints and next interior cells.
+These are independent races of three, giving $1/9$.
+All entries can be checked by taking the $7!$ equally likely
+orders of first proposals. Accept greedily in each order.
+For a hit remove the first accepted target and impose its time
+as the cut on $K_x$. For a miss start with both endpoints and no
+cut. At each step keep the shortest accepted prefix blocking all
+first proposals in the test before their deadlines, omitting
+already selected labels, then use Eq.~\eqref{eq:child}. Later
+proposals in each cell cannot change its first blockage. Counting
+the labels gives Eq.~\eqref{eq:seven} and a total hit probability
+$6/7$.
+
+\begin{table}[!htbp]
+\centering
+\renewcommand{\arraystretch}{1.12}
+\caption{\label{tab:seven}Continuing the same snapshot integral on
+the seven-cell path. Rates are one, $T=1$, with 16 equal midpoint
+bins per accepted time. The middle column is rounded to the nearest
+shown value and the endpoints outwards.}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}ccc@{}}
+\toprule
+$n$ & $\sQ[\ind_A E_n]$ & Interval for the final hit probability\\
+\midrule
+0 & $0.06033309$ & $[0.82105548,\,0.88461333]$\\
+1 & $0.00416580$ & $[0.85233947,\,0.85973003]$\\
+2 & $0.00010132$ & $[0.85437171,\,0.85769779]$\\
+3 & $0$ & $[0.85444408,\,0.85766884]$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:seven} starts instead at time one. For each
+independent subset $S$ of cells, sum over midpoint assignments
+$t_i$ to $i\in S$. Give each assignment weight
+$16^{-|S|}\exp(-\sum_{x=1}^7 \sigma(x))$, with $\sigma(x)$ the
+earliest assigned time excluding $x$, or one if none does.
+This is Eq.~\eqref{eq:density} with unordered subsets.
+Apply the same continuation count on the surviving cells.
+By three further labels all remaining outcomes have been assigned.
+The final width of about $0.003225$ is entirely the loss $1-Z$
+in the past.
+
+
+\subsection{A disk prediction from a different integration order}
+\label{sec:diskvalue}
+
+For unit-diameter disks on the unrestricted plane, a separate
+position integral gives a saturation coverage of about $0.54713$.
+Extrapolating their disk simulations to infinite system size,
+Zhang and Torquato~\cite{ZT} obtained \mbox{$0.5470735\pm0.0000028$},
+about $5.7\times10^{-5}$ below our estimate.
+Our integral traces the earliest competing proposals, including
+rejections (Appendix~\ref{app:prediction}). With up to 48 such proposals,
+four scrambled Sobol sets of $2^{18}$ points gave a range
+$0.546881$--$0.547302$, a spread of $0.000421$. Halving the
+sample size gave a mean of $0.547510$. The estimated unassigned
+mass, $4.87\times10^{-8}$ at full size, excludes spatial quadrature
+and floating-point geometry errors. It provides no accuracy
+guarantee for this estimate or for the accepted-particle series
+in Eq.~\eqref{eq:gap}.
+
+\section{What is left to decide at late times?}
+\label{sec:pocket}
+
+Equation~\eqref{eq:master} has a dynamical prediction already
+at order zero. To obtain the width one must weight each opening
+by the set of ground points whose fate can still change. Weighting
+by the whole region it might cover measures a different time.
+We first calculate both weights in a solvable example.
+
+\subsection{Unit rods on the line}
+\label{sec:rods}
+
+Propose left endpoints with intensity $\dd x\dd t$ on the
+unrestricted line. The arguments for the local test and decision
+time apply verbatim with lengths. Define
+\begin{equation}
+ F(t)=\exp\left[-2\int_0^t\frac{1-\ee^{-u}}u\dd u\right].
+ \label{eq:F}
+\end{equation}
+The classical density of gaps of uncovered length $1+s$, $s>0$,
+per unit line length is \cite{SL}
+\begin{equation}
+ \nu_t(\dd s)=t^2F(t)\ee^{-st}\dd s,\qquad t>0 .
+ \label{eq:gapdensity}
+\end{equation}
+We recall its derivation to fix the time and length conventions.
+For a half-line of allowed left endpoints $[0,\infty)$ let $b(t)$
+be the probability that $[0,1]$ has no acceptance. The probability
+for $[0,1+s]$ is $\ee^{-st}b(t)$, since the first length $s$
+must have no proposals and the remainder is a translate.
+Inserting the first acceptance at $x\in[0,1]$ requires
+$[0,1+x]$ empty of earlier acceptances. Hence
+$-b'=b\int_0^1\ee^{-xt}\dd x$, $b(0)=1$, giving $b^2=F$.
+On the line an empty interval of left endpoints of length $2+s$
+requires no proposals in its central length $s$ and no
+acceptance in the facing unit of either half-line. Until a first
+such acceptance the sides cannot influence each other. The
+probability is therefore $\ee^{-st}F(t)$.
+
+At positive time the interval is bracketed almost surely by
+accepted rods. In disjoint intervals of length four the first
+proposal can arrive before $t$ in the central unit, where it is
+sure to be accepted. A pair of consecutive accepted left endpoints
+at separation $2+u$ allows $(u-s)_+$ translations of the empty
+interval. Thus its probability equals
+$\int (u-s)_+\nu_t(\dd u)$ by stationarity. Two derivatives in
+$s$ give Eq.~\eqref{eq:gapdensity}.
+
+Inside a gap $(0,1+s)$ left endpoints are available in $(0,s)$.
+For $0<s\le1$, every placement covers the middle of length
+$1-s$ up to null endpoints. The two flanks of length $s$
+are undecided. For $0<x<s$, a rod starting between $x$ and $s$
+can leave $x$ in a terminal gap shorter than one. Reflect for
+the other side. When $s>1$ the same construction works for
+$x<1$ and $x>s$ by keeping the end gap shorter than one.
+For $1<x<s$, rods starting near $x-1-\delta$ and $x+\delta$
+for small $\delta>0$ trap the point in a short gap. Each
+construction has positive volume, and every interior point
+can also be hit. The exceptional endpoints are immaterial
+to the length calculation at a fixed point by stationarity.
+
+Integrating the undecided length gives
+\begin{align}
+ \Prob(D_z>t)
+ &=\int_0^1 2s\,\nu_t(\dd s)
+   +\int_1^\infty (1+s)\,\nu_t(\dd s)\nonumber\\
+ &=(2-\ee^{-t})F(t) .
+ \label{eq:rod}
+\end{align}
+Counting the whole length $1+s$ in both ranges gives instead
+$\Prob(v_t>0)=(1+t)F(t)$. The acceptance rate per unit length is $\int s\,\nu_t(\dd s)=F(t)$.
+Consequently $\theta_\infty=\int_0^\infty F(t)\dd t$ is the
+parking constant. Since $F(t)$ is of order $t^{-2}$ by
+Eq.~\eqref{eq:F}, integration of $(tF)'=(2\ee^{-t}-1)F$ gives
+\begin{equation}
+ \E D_z=\tfrac32\theta_\infty\simeq1.121397 .
+ \label{eq:rodmean}
+\end{equation}
+The mean time to actual coverage or loss of all opportunities
+is infinite since $(1+t)F(t)$ has a logarithmically divergent integral.
+
+For comparison, write $\tau_z$ for the first actual coverage
+time, infinite on a miss. For fixed $t_0>0$ and $T\ge t_0$ the
+mass of guarantees at $t_0$ still awaiting coverage at $T$ is
+\begin{align}
+ B_{t_0}(T)&=\Prob(G_{t_0},\tau_z>T)\nonumber\\
+ &=\int_0^1(1-s)\ee^{-s(T-t_0)}\nu_{t_0}(\dd s)\nonumber\\
+ &=t_0^2 F(t_0)\frac{T-1+\ee^{-T}}{T^2}.
+ \label{eq:rodwait}
+\end{align}
+The first arrival into an interval of available length $s$
+has rate $s$ and cannot be preempted across either bounding rod.
+
+\begin{figure}[tbp]
+\centering
+\resizebox{1.00\linewidth}{!}{\input{pocket.tex}}
+\caption{\label{fig:pocket}A protected opening on the plane.
+(a) Six accepted disks at the reference angles and guard radii,
+with $s=1/64$ and $z$ displaced by $4s$ to the right of $o$.
+The dashed disk is a possible future hit centered at $o$.
+(b) Exclusion in center space out to radius $3/2$ about $o$.
+The inner disks exclude the blue region. The guards close the
+remaining gaps in orange. (c) The central opening $P$ in white,
+inside radius $6s$. The dashed circle has radius $s$. Every
+center in $P$ covers $z$. (d) The same opening at higher magnification,
+now placed with $z$ at distance $1/2$ to the right of $o$.
+The black arc through $o$ is the boundary of the cover disk and
+$e$ points toward $z$. The small disks $P_+$ and $P_-$ give a hit
+and a permanent miss, respectively}
+\end{figure}
+
+\subsection{Unit-diameter disks on the plane}
+
+For nearly jammed disks the rate of a further acceptance depends
+on the areas of small surviving openings
+\cite{Feder,Pomeau,Swendsen,SwendsenErratum}. The classical
+$T^{-1/2}$ law concerns the coverage deficit. We ask which
+part of it still depends on a choice between possible outcomes.
+The Voronoi geometry
+of such holes has been studied in detail \cite{Hinrichsen}.
+For our question their position relative to $z$ is equally
+important. A small opening lying entirely within the disk of
+centers covering $z$ can keep the point waiting without keeping
+its fate undecided. An opening straddling the boundary can do
+both (Fig.~\ref{fig:pocket}).
+
+\begin{theorem}[Two time scales for disks]\label{cor:wait}
+Start from the empty unrestricted plane with proposal intensity
+$\dd^2x\dd t$. Fix $z$ before deposition and fix any deterministic
+$t_0>0$. Use $B_{t_0}$ as in Eq.~\eqref{eq:rodwait}, first line,
+and put $\Delta(T)=\theta_\infty-\theta(T)$. Then, as $T\to\infty$,
+\begin{align}
+ B_{t_0}(T)&\asymp\Prob(G_T)\asymp\Delta(T)
+       \asymp\Prob(v_T>0)\asymp T^{-1/2},\label{eq:wait}\\
+ \Prob(D_z>T)&=\Prob(A_T)\asymp T^{-1} .\label{eq:decisiontail}
+\end{align}
+Here $\asymp$ denotes upper and lower bounds by positive
+constant multiples. Constants for $B_{t_0}$ may depend on $t_0$.
+More precisely,
+\begin{align}
+ \Delta(T)-\Prob(G_T)&\asymp T^{-1},\nonumber\\
+ \Prob(v_T>0)-\Delta(T)&\asymp T^{-1}.
+ \label{eq:remainders}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Monotonicity of the decision and the definitions give
+\begin{equation}
+ B_{t_0}(T)\le\Prob(G_T)\le\Delta(T)\le\Prob(v_T>0)
+ \label{eq:knownpart}
+\end{equation}
+for $T\ge t_0$. Appendix~\ref{app:lower} constructs openings
+of linear scale $s$ with probability density bounded below in
+$s$ at time $t_0$. Six accepted disks isolate each opening from
+all future outside interference. The waiting rate is of order
+$s^2$. Restricting the location so that the opening straddles the
+cover boundary costs a further factor of order $s$. Integration
+over $s$ gives respectively the lower bounds for $B_{t_0}(T)$
+and $\Prob(A_T)$. In the straddling family each outcome still
+has conditional probability at least $1/576$ at $T$ if the
+opening survives. The two differences in Eq.~\eqref{eq:remainders}
+are exactly the masses of eventual hits and eventual misses on
+$A_T$, respectively. Each therefore has this same lower order.
+
+For the matching upper bounds, Appendix~\ref{app:peaks} selects
+a long interval with no local acceptance. Every surviving chance
+then incurs a Poisson void cost on its free area. Indecision
+requires an opening straddling the cover boundary or different
+outcomes in two nearby openings. We bound the area of ground
+points admitting each possibility. Appendices~\ref{app:rank}
+and \ref{app:use} prove the required counts of openings for the
+actual accepted process, including very flat openings and pairs
+with shared defining centers. This gives upper bounds of orders
+$T^{-1/2}$ and $T^{-1}$ for $\Prob(v_T>0)$ and $\Prob(A_T)$.
+Together with Eqs.~\eqref{eq:physical} and \eqref{eq:knownpart}
+they prove the theorem.
+\end{proof}
+
+Consequently the fraction of the missing coverage already
+guaranteed in the \emph{current} snapshot satisfies
+\begin{equation}
+ \frac{\Prob(G_T)}{\Delta(T)}=1-\Theta(T^{-1/2}).
+ \label{eq:fraction}
+\end{equation}
+The fraction already guaranteed at the fixed earlier time $t_0$
+is a separate quantity. Its limit and the amplitudes of the two
+tails remain undetermined here.
+Future work will quantify how early a prescribed fraction of the
+coverage still missing at time $T$ can be guaranteed and how
+this time depends on particle shape.
+
+Both $D_z$ and the wait for a guaranteed hit are almost surely
+finite under their respective laws. Yet
+\begin{equation}
+ \E D_z=\infty,\qquad
+ \E[\tau_z-t_0\mid G_{t_0}]=\infty .
+ \label{eq:means}
+\end{equation}
+Indeed, $\E\min(D_z,T)$ grows as $\Theta(\log T)$ by tail
+integration. For the other mean, $\Prob(G_{t_0})>0$ by
+Eq.~\eqref{eq:wait}. Divide $B_{t_0}(T)$ by this probability
+and integrate. Conditioning only on $G_{t_0}$ averages over
+many configurations. For each fixed opening in the lower bound the mean remaining
+wait is finite, equal to the reciprocal of its area in center
+space.
+
+Infinite mean times also occur for saturation of a whole
+\emph{finite} segment in one-dimensional parking
+\cite{Coffman}. Attempts needed to saturate finite packings
+have been studied for disks and spheres \cite{Ciesla}.
+Here the observation is a single point in an infinite process.
+Its decision time distinguishes the line from the plane even
+though slow filling occurs in both.
+
+\subsection{Two worlds with the same past}
+\label{sec:worlds}
+
+Fix $z$ before deposition. Let two worlds share the entire proposal
+history $\mathcal F_T$ up to a deterministic time $T\ge0$. After $T$
+give each world a fresh Poisson rain, independent of the other and
+of the past. How often is $z$ covered in just one world at saturation?
+
+Write $q_T=\Prob(X_\infty=1\mid\mathcal F_T)$. Predicting coverage
+has conditional error $1-q_T$ and predicting a miss has error
+$q_T$. The optimal rule predicts coverage for $q_T>1/2$
+and a miss for $q_T<1/2$, with either choice at equality.
+The accepted poses $Y_T$ suffice since $q_T$ equals one on $I_T$
+and otherwise equals the probability $p_T$ of a new hit in
+Theorem~\ref{th:fate}. Given $\mathcal F_T$, the two coverage
+indicators $X_1,X_2$ are independent with success probability $q_T$.
+The minimum error and the probability of disagreement are
+\begin{align*}
+ R^*(T)&=\E m_T,\qquad m_T=\min\{q_T,1-q_T\},\\
+ H(T)&=\Prob(X_1\ne X_2)=2\E[q_T(1-q_T)] .
+\end{align*}
+Since $q_T(1-q_T)=m_T(1-m_T)$, $m_T\le1/2$ and
+$\{m_T>0\}=A_T$ almost surely,
+\begin{equation*}
+ R^*(T)\le H(T)\le 2R^*(T)\le\Prob(A_T).
+\end{equation*}
+
+This comparison holds for any binary outcome under independent
+continuations. A guaranteed hit can keep both worlds waiting
+without ever making them disagree.
+
+Even on $A_T$ one outcome could be very unlikely. For disks on
+the plane, consider the straddling openings constructed
+at $t_0=1$ in Appendix~\ref{app:lower}. The second integral in
+Eq.~\eqref{eq:mixture} gives probability at least $c/T$ of forming
+such an opening and keeping it empty until $T$, for all large $T$.
+On these histories each outcome has conditional probability at least
+$1/576$.
+Thus $R^*(T)\ge c/(576T)$ and Eq.~\eqref{eq:decisiontail} gives
+$R^*(T)\asymp H(T)\asymp T^{-1}$. Since $q_T$ is a martingale
+and both losses are concave in $q_T$, their expectations are
+nonincreasing by conditional Jensen's inequality. Integrating
+either from $1$ to $T$ gives $\Theta(\log T)$.
+
+\section{Multipoint correlations and variance density}
+\label{sec:spatial}
+
+How do fluctuations in the covered area grow with the size of
+the observation window? The same void probability that gives
+the mean coverage also determines the spatial correlations.
+
+\subsection{Joint coverage from unions of targets}
+
+At a common horizon $0\le T\le\infty$, let $X_C$ indicate a
+hit in $C$ and suppress $T$ in $Q$. For bounded targets
+$C_1,\ldots,C_m$, all targets in a subset $S$ are missed
+exactly when their union is missed. Expanding each factor as
+$1-(1-X_{C_j})$ gives
+\begin{equation*}
+ \E\prod_{j=1}^m X_{C_j}
+ =\sum_{S\subseteq\{1,\ldots,m\}}(-1)^{|S|}
+ Q\Big(\bigcup_{j\in S} C_j\Big),
+\end{equation*}
+where $Q(\varnothing)=1$. Taking $C_j$ to be the poses covering
+point $z_j$ gives the $m$-point coverage probability. If each
+nonempty union has a void interval of width at most $\eta$, the
+joint probability has width at most $(2^m-1)\eta$. For a pair,
+\begin{equation}
+ K(C,D)=\Cov(X_C,X_D)=Q(C\cup D)-Q(C)Q(D).
+ \label{eq:cov}
+\end{equation}
+This includes overlapping and identical targets. Clip the three
+probability intervals to $[0,1]$ \emph{before} multiplying.
+With endpoints $a_i,b_i$ and $U=C\cup D$, the interval
+$[a_U-b_Cb_D,b_U-a_Ca_D]$ has width at most $3\eta$ when each
+input width is at most $\eta$.
+
+The series offers a useful cancellation at large separation.
+For each target label the outcome by its sign and exact order.
+Whenever the two deterministic disks in Eq.~\eqref{eq:read}
+are disjoint, the joint label mass equals the product of the
+single-target masses. These are events in disjoint parts of
+the \emph{original} rain. Small numerical errors need no
+independence assumption.
+
+For two independent copies let $B_{=}$ and $B_{\ne}$ denote
+the masses of label pairs with overlapping reading disks, for
+equal and opposite signs. Then
+\begin{equation}
+ -B_{=}/2\le K(C,D)\le B_{\ne}/2 .
+ \label{eq:cancel}
+\end{equation}
+Indeed, twice the covariance is the change in the equal-sign
+probability on replacing independent copies by a common rain.
+All disjoint pairs cancel. The remaining total mass is the same
+on both sides and the actual equal-sign part lies between zero
+and that total. For partial sums, treat both unassigned masses
+as having unbounded reading radii. To maximize either remaining
+product sum over possible splits between signs, try the four
+allocations putting each remainder entirely on one sign.
+This suffices by separate affinity, even for lower estimates of
+the label masses. A fixed residual error here cannot be integrated
+over an infinite plane.
+
+\subsection{Density and variance per unit area}
+
+Now take the unrestricted stationary plane. Let $C_x$ be the
+poses covering $x$, $k_T(h)=K(C_0,C_h)$, and $\lambda_T$ the
+intensity of accepted centers. Let $M_W$ be the material area in
+a measurable observation window $W$ of finite positive area.
+With $\bar\theta_W=M_W/|W|$, stationarity, disjointness and
+Fubini's theorem give
+\begin{align}
+ \theta(T)&=\E\bar\theta_W=1-Q(C_0,T)=a\lambda_T,\nonumber\\
+ |W|\Var(\bar\theta_W)&=\int_{\R^2} k_T(h)\alpha_W(h)\dd^2h,\nonumber\\
+ \alpha_W(h)&=\frac{|W\cap(W-h)|}{|W|}.
+ \label{eq:obs}
+\end{align}
+The last two lines are the usual local volume-fraction variance
+formula \cite{Zachary}. For center counts $N$ in any bounded
+pose window, subdivide the window into finitely many cells $D_i$
+of small enough translational diameter that each accepts at most
+one particle. Then $N=\sum_i X_{D_i}$, so
+\begin{equation}
+ \E N=\sum_i [1-Q(D_i)],\qquad
+ \Var N=\sum_{i,j}K(D_i,D_j) .
+ \label{eq:counts}
+\end{equation}
+The diagonal terms are included.
+
+To pass to macroscopic areas we need a spatially summable bound.
+For integers $m\ge1$ write $b_m=(4m+1)d$ and let $R_m$ be
+as in Appendix~\ref{app:far}. In the square
+$\|h\|_\infty\le b_m$ use interval midpoints for Eq.~\eqref{eq:cov}
+and allow a further absolute integration error $e_g$.
+Omit the exterior. A bound on the resulting error in
+$|W|\Var(\bar\theta_W)$ is
+\begin{equation}
+ \tfrac32\eta\min\{|W|,4b_m^2\}+e_g+d^2R_m .
+ \label{eq:varerr}
+\end{equation}
+Indeed $0\le\alpha_W\le1$ and $\int\alpha_W=|W|$.
+The tail bound $d^2R_m$ tends to zero uniformly in $T$,
+including saturation. Its use requires the local test and
+minimum $m$ specified in Appendix~\ref{app:far}.
+
+For expanding squares, dominated convergence gives the limit
+$\int k_T(h)\dd^2h$ with the same error bound using $4b_m^2$.
+Thus at any fixed accuracy we can choose the separation cutoff
+first and then the accuracy of the three void probabilities.
+Neither choice has to grow more stringent as the observation
+area increases. In particular $\bar\theta_W$ converges in mean
+square to $\theta(T)$. For squares of positive integer side
+the variance bound is summable over side lengths, giving almost
+sure convergence by Chebyshev's inequality and Borel--Cantelli.
+Nested squares of intermediate side are squeezed by adjacent
+integer sizes. These conclusions hold at $T=\infty$ as well.
+
+\section{Conclusion}
+
+There are two ways to learn the final coverage of an initially
+empty surface. In physical time an accepted particle can remove
+the last way of covering a point or the last way of preventing
+its coverage. In the latter case the point can remain bare for
+a long time. For disks, at late times the undecided area is
+smaller by one power of $T^{1/2}$ than the area still to be
+covered.
+
+Alternatively, at any age of the layer one can keep the
+accepted particles fixed and integrate the histories that
+can still decide a point. Each further term accounts for a
+disjoint part of the probability of a hit or a miss. The common
+remainder in Eq.~\eqref{eq:master} measures precisely how much
+is left to decide. At time zero the required inputs are the
+particle geometry and the deposition rule. With several targets
+the same void equation gives access to correlations and
+macroscopic fluctuations. The practical question is how to
+choose the query windows and carry out the position integrals
+so that most of the probability is assigned at manageable cost.
+
+\edef\mainfigurecount{\arabic{figure}}
+\begin{appendices}
+\makeatletter
+\renewcommand{\@seccntformat}[1]{%
+  \ifstrequal{#1}{section}{Appendix~}{}\csname the#1\endcsname\hspace{.5em}}
+\makeatother
+\counterwithin{equation}{section}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\renewcommand{\theHequation}{appendix.\thesection.\arabic{equation}}
+\setcounter{figure}{\mainfigurecount}
+\renewcommand{\thefigure}{\arabic{figure}}
+\renewcommand{\theHfigure}{appendix.\arabic{figure}}
+
+\section{The proposal calculation for disks}
+\label{app:prediction}
+
+For the unrestricted calculation start with an empty list of
+pending proposals and all poses available. Query the earliest
+available proposal in the target. For the last pending proposal
+$x$ query the earliest available proposal conflicting with $x$
+strictly before its time. Append a proposal whenever found.
+If none is found before $x$, accept $x$, delete its exclusion
+region from the available domain and remove $x$ and its immediate
+predecessor from the list. The predecessor was rejected. If $x$
+was alone we have a hit. Otherwise resume, returning to the
+target whenever the list is empty. If a fresh target query has zero available
+area, the point remains bare almost surely.
+
+Each confirmed particle has no earlier remaining competitor.
+Deleting it and its later conflicting proposals leaves all
+other decisions unchanged. Pending times strictly decrease.
+Nonconsecutive pending proposals cannot conflict, since the
+intervening one was the earliest competitor in a larger available
+set. The same argument places all but the first pending proposal
+outside the target. These facts justify the two deletions.
+At a finite cutoff, any unfinished histories are left unassigned.
+
+To integrate the times, order the labels already found. In
+each interval of length $u$ between successive labels, starting
+at zero, let $V$ be the area already checked empty. The
+unnormalized time factor is $\ee^{-Vu}\dd u$ by independent
+increments. The factors multiply since the full list of queries
+fixes all void requirements. Conditional on positions and order,
+the finite gaps are thus independent exponentials of rates $V$.
+For the next query let $g$ be the additional area to check
+in this gap. The chance of passing it without a new proposal
+is $V/(V+g)$ and the density of finding one at $y$ in the new
+area is $\dd^2y/(V+g)$, by the exponential race. On passing,
+take the union of this query region with the region already
+known to be empty in that gap. On finding a
+label, split the gap, adding the query only before the new label.
+The same rule with $V=0$ finds the next proposal in the
+unbounded final interval if $g>0$. Earlier voids remain recorded
+even as the available domain shrinks.
+
+Sum all branches that need no further position first. For the
+remaining weight use one coordinate to select a branch and,
+after rescaling, invert the area to the left of a vertical cut.
+Use the second coordinate for uniform length on the free
+pieces of the cut. Integrate the circular arcs directly. Each
+queried proposal thus uses two coordinates of a Sobol point.
+
+\section{How far can adsorption affect the point?}
+\label{sec:space}
+
+An arrival from far away can change the local outcome only through
+a sequence of earlier decisions. Counting all proposals as in
+Eq.~\eqref{eq:chain} gives a finite truncation for any $T$. A smaller
+window at late times comes from following only accepted particles.
+A cell still able to accept a particle late in the process has already
+survived a long exposure to proposals. We quantify this effect even
+when the two histories being compared share the same input.
+
+\subsection{The price of remaining available}
+
+In a bounded union of cells, use one Poisson rain to drive two
+processes, each retaining a fixed subset of the cells. Both start
+empty. For $n$ distinct cells choose, separately in each, which
+process to observe. In a cell omitted by its designated process
+the acceptance time is infinite. In this case the joint law on the
+finite time cube is zero. For a retained cell record the time of its unique acceptance,
+taking it to be infinite if none occurs.
+
+\begin{lemma}\label{lem:clocks}
+On $(0,T)^n$ the joint subprobability law of these acceptance
+times has a density bounded almost everywhere by
+\begin{equation}
+ f(t_1,\ldots,t_n)\le\prod_{i=1}^n \gamma_m(t_i),
+ \quad \gamma_m(t)=\max_{0\le u\le m} u\ee^{-tu} .
+ \label{eq:clocks}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each designated acceptance insert a proposal at time $t_i$ in
+cell $i$, integrating its pose against $\mu$ in that cell. The
+insertion rule following Eq.~\eqref{eq:chain} gives the joint density
+as the integral of the probability that every insertion succeeds
+on its designated side. Indeed the selected points are distinct and
+there is at most one successful selection for each list of cells.
+Times may be assumed distinct, since the input is diffuse in time.
+
+To evaluate this integral, first fix the inserted poses and times.
+Before $t_i$, suppress from the common rain every ordinary proposal
+in cell $i$ that would be accepted by its designated process at that
+instant. Suppression removes that proposal from both inputs. In
+particular, keep an ordinary proposal that could succeed only on
+the other side. Retained proposals and all insertions are judged
+by the usual rules of each process.
+
+Write $m_i(s)$ for the mass in cell $i$ available on the designated
+side just before $s$ in this auxiliary evolution. In the original
+evolution, success of all insertions requires that none of the
+suppressed proposals have occurred. Any earlier acceptance in the
+same cell would exclude the insertion. Thus the original success
+probability equals the expectation in the auxiliary evolution of
+the success indicator times
+\begin{equation}
+ \exp\left[-\sum_{i=1}^n\int_0^{t_i}m_i(s)\dd s\right].
+ \label{eq:survival}
+\end{equation}
+For clarity, let $L$ be the total mass of the bounded input. Between
+successive retained proposals or scheduled insertions, the set being
+suppressed is fixed, of mass $u=\sum_{i:s<t_i}m_i(s)$ since the
+cells are disjoint. For a gap of duration $l$ the auxiliary density
+uses $\exp[-(L-u)l]$ followed, for an ordinary arrival, by the
+intensity on the retained set. The original density for the same
+list with no other proposals uses $\exp[-Ll]$ and the same arrival
+factor. Multiply the ratios, including the final gap, to obtain
+Eq.~\eqref{eq:survival}. This comparison sums over arbitrary numbers
+of retained proposals, including rejections.
+
+Now integrate inserted poses in chronological order. Up to the next
+insertion the auxiliary rule does not inspect that pose. At $t_i$
+choose it with the probability measure proportional to $\mu$ on
+the currently available part of the designated cell, supplying
+the factor $m_i(t_i)$ and giving zero contribution if this vanishes.
+The generated past determines both this mass and its integral up to
+$t_i$. Along each path availability decreases, so
+\begin{equation}
+ m_i(t_i)\exp\left[-\int_0^{t_i}m_i(s)\dd s\right]
+ \le m_i(t_i)\ee^{-t_i m_i(t_i)}
+ \le\gamma_m(t_i).
+\end{equation}
+The remaining integrations are probability averages. This proves
+the product bound without assuming independence of the observed
+times.
+\end{proof}
+
+\subsection{Tracing a disagreement}
+
+First compare a large finite union of cells containing $\Lambda_r$
+with $\Lambda_r$ itself. If a proposal in a root cell is accepted
+on only one side, the rejecting side has an earlier accepted
+blocker. That blocker cannot have been accepted on the first side.
+Continue the argument until a proposal outside $\Lambda_r$ is
+reached. Strictly decreasing times and finite input force termination.
+All proposals on the trace were accepted on at least one side.
+
+The cell sequence may repeat. On a repeated visit retain the first
+occurrence and remove the intervening steps through the repeat.
+The next cell remains adjacent and the remaining times still
+decrease. Erasing all repetitions gives a simple path to the exterior
+with at least $r+2$ cells. For its first $n=r+2$ cells there are at
+most $JD_0(D_0-1)^r$ choices and at most $2^n$ ways to assign an
+accepting side. For each assignment Lemma~\ref{lem:clocks} integrated
+on the descending simplex gives $h_m(T)^n/n!$ by symmetry. The union
+bound proves Eq.~\eqref{eq:spatial}. At fixed $T$ the larger process
+eventually agrees on the roots with the plane process almost surely
+by Sect.~\ref{sec:model}. Passing to that limit preserves the bound.
+
+The maximum in Eq.~\eqref{eq:h} is attained at $m$ for $mt\le1$
+and at $1/t$ thereafter. Consequently
+\begin{equation}
+ h_m(T)=
+ \begin{cases}
+  1-\ee^{-mT},&mT\le1,\\
+  1+(\log(mT)-1)/\ee,&mT>1.
+ \end{cases}
+ \label{eq:log}
+\end{equation}
+For a spatial allowance $\delta>0$, it suffices to choose $n$
+at least $2$, $4\ee D_0 h_m(T)$ and $\log_2(J/\delta)$, using
+$n!\ge(n/\ee)^n$. Thus at fixed accuracy a number of layers growing
+only logarithmically with the horizon suffices.
+
+\section{Integrating the times of accepted particles}
+\label{sec:time}
+
+\subsection{When does a trial pose first become blocked?}
+
+Once a particle has arrived, it excludes conflicting proposals for
+the rest of the process. We can therefore sum out every rejected
+proposal using the first time of exclusion for each trial pose.
+This is the complement of the shadow used in densities for
+Mat\'ern type-III processes \cite{HW,Rao}. We derive the form
+needed here, including its normalization, since the time quadrature
+will deliberately retain less than unit mass.
+
+Set $\Lambda=\Lambda_r$ and $N=N_r$. For a list
+$P=(p_1,\ldots,p_k)$ in $\Lambda$ and times
+$\mathbf t=(t_1,\ldots,t_k)$, write
+\begin{align}
+ \sigma(q)&=\min\big(\{T\}\cup\{t_i:q\sim p_i\}\big),\nonumber\\
+ U(P,\mathbf t)&=\exp\left[-\int_\Lambda\sigma(q)\dd\mu(q)\right].
+ \label{eq:weight}
+\end{align}
+Here the minimum is $T$ if $q$ never becomes blocked. For an event
+$B$ of the accepted pose set, ignoring its time marks,
+\begin{align}
+ \sP_\Lambda(B)
+  =\sum_{k=0}^N\frac1{k!}\int_{\Lambda^k}
+  &\ind_{\ok(P)}\ind_B(P)\nonumber\\
+  &{}\times\int_{[0,T]^k} U(P,\mathbf t)\dd^k t\dd\mu^k(P).
+ \label{eq:density}
+\end{align}
+In fact, insert the $k$ proposed acceptances as in
+Eq.~\eqref{eq:chain}. For a compatible list at distinct times, it
+is the entire accepted list exactly when every other proposal
+has an earlier blocker on it. Sufficiency follows by inspection
+in chronological order, and necessity follows since only accepted
+proposals block. The forbidden region for the remaining rain has
+volume $\int_\Lambda\sigma\dd\mu$, giving the Poisson void factor
+in Eq.~\eqref{eq:weight}. Each list was counted $k!$ times. The
+empty list has weight $\exp[-T\mu(\Lambda)]$. Cell exclusion limits the sum to $N$.
+
+\subsection{A one-sided quadrature}
+
+Replace each $\dd t_i$ in Eq.~\eqref{eq:density} by the same
+finite measure $\sum_l \Delta_l\delta_{s_l}$ of bin lengths
+$\Delta_l$ at their midpoints $s_l$. This defines $\sQ$. Each
+$\sigma(q)$ is a minimum of affine functions of $\mathbf t$, hence
+concave. Its negative integral is convex, and composition with the
+increasing convex exponential preserves convexity. On every product
+of bins the midpoint value of $U$ is at most its mean by Jensen's
+inequality. Thus $\sQ(B)\le\sP_\Lambda(B)$ for every pose event.
+Normalizing $\sQ$ could spoil this inequality even for the empty
+configuration. Two accepted particles may use the same midpoint.
+They are already compatible, and their common exclusion region pays
+only the earlier time in Eq.~\eqref{eq:weight}. The quadrature acts
+on the time integrals in the accepted-history representation.
+The original Poisson arrival process remains unchanged.
+
+\subsection{Bounding the missing mass}
+
+The bins can grow with the age of the process because the curvature
+of the decreasing void probability has a bounded second moment
+on the time axis in the following sense. Hold the other times fixed,
+write $f(t)=U(P,\mathbf t)$ for the dependence on $t_i=t$, and
+$d_i=\mu(B(\{p_i\})\cap\Lambda)$. The function $f$ is decreasing
+in the weak sense and convex, with
+$-f'_+(0)\le d_i f(0)$ since moving $t_i$ by $s$ can increase the
+integral of $\sigma$ by at most $s d_i$.
+
+Let $\nu$ be the increment measure of $f'_+$ on $(0,T)$. Integrating
+the derivative gives the representation of $f$ by its affine part
+at zero plus $\int(t-s)_+\dd\nu(s)$. The affine part has zero
+midpoint error. For the hinge at $s$, only its containing bin
+$[l,u]$ contributes an error, equal to
+$\min(s-l,u-s)^2/2$ by direct integration. In our bands
+$b(u-l)\le\max(t_{\rm b},s)$. The total one-coordinate error is therefore
+at most
+\begin{equation}
+ \frac{t_{\rm b}^2 d_i f(0)+\int_{(0,T)}s^2\dd\nu(s)}{8b^2}.
+ \label{eq:hinge}
+\end{equation}
+Integration by parts gives
+\begin{align}
+ \int_{(0,T)}s^2\dd\nu(s)
+   &=T^2 f'_-(T)-2Tf(T)+2\int_0^T f(s)\dd s\nonumber\\
+   &\le 2\int_0^T f(s)\dd s .
+ \label{eq:curv}
+\end{align}
+This treatment includes kinks when particles exchange the role
+of first blocker.
+
+Telescope the replacement of the $k$ time integrals one coordinate
+at a time. After Eqs.~\eqref{eq:hinge} and \eqref{eq:curv}, the
+remaining midpoint sums can all be bounded above by integrals,
+since both $f(0)$ and $\int f$ are convex in the remaining times.
+Sum over the choice of coordinate and all compatible lists in
+Eq.~\eqref{eq:density}. The term $2\int f$ counts each configuration
+once per particle and gives $2\E_\Lambda |Y_T|$.
+
+For the term with $f(0)$, symmetry cancels $k$ against $k!$,
+leaving $1/(k-1)!$. With $p_i=p$ fixed at time zero, all trial poses
+conflicting with $p$ have zero lifetime. The other particles lie in
+$\Lambda\setminus B(\{p\})$ by compatibility. Their remaining
+integral and sum are exactly Eq.~\eqref{eq:density} for the sure
+event on this smaller region, hence one. The entire cell of $p$
+has been excluded, so $k-1\le N-1$ suffices. We obtain
+\begin{align}
+ 1-Z &\le \frac{t_{\rm b}^2\int_\Lambda d(p)\dd\mu(p)
+                   +2\E_\Lambda |Y_T|}{8b^2},\nonumber\\
+ d(p)&=\mu(B(\{p\})\cap\Lambda).
+ \label{eq:defect}
+\end{align}
+Now $d(p)\le E$, each cell has mass at most $E$ since it conflicts
+internally, and $|Y_T|\le N$. With $t_{\rm b} E\le1$ this proves
+Eq.~\eqref{eq:time} and completes the construction used in
+Theorem~\ref{th:stop}.
+
+For the square grid in Sect.~\ref{sec:stop}, $N_r=O((1+r)^2)$ at fixed shape, grid and continuation order. Equations~\eqref{eq:choices} and \eqref{eq:log} allow
+$b=O(1+\log(1+ET))$ at fixed accuracy. The number of time bins is
+$b[1+\max(0,\lceil\log_2(T/t_{\rm b})\rceil)]$. These counts describe
+the mesh. The number of terms in the tensor quadrature can grow
+much faster.
+
+\section{A summable spatial error up to saturation}
+\label{app:far}
+
+\subsection{Influence of the exterior}
+
+Tile center space by half-open squares of side $d=2R$, including
+all angles. Use a grid centered at each query point. Its cover
+target lies in the root square up to null edges. Conflicts change
+the cell index by at most one in the maximum norm. These larger
+cells may hold several particles. Let $e_j$ bound the chance of
+a disagreement in the accepted list in the root up to the horizon
+when the input is restricted to cells within $2j$ steps, on the
+same rain. Whenever $\|h\|_\infty>(4j+1)d$ the two restricted
+lists are independent. Changing one indicator at a time gives
+\begin{equation}
+ |k_T(h)|\le 2e_j,
+ \label{eq:pairfar}
+\end{equation}
+since $|\Cov(X-X',Y)|\le\E|X-X'|$ for $0\le Y\le1$.
+This also holds for any two functions valued in $[0,1]$ of
+the respective root lists.
+
+At finite $T$ trace a disagreement back to an earlier accepted
+blocker, as in Appendix~\ref{sec:space}. Erasing returns to
+cells gives a simple path to the exterior with at least $2j+2$
+cells and decreasing times. Consecutive visits to the same cell
+can be erased in the same way. With $z_*=d^2T$, inquiry into
+the first $2j+2$ cells gives
+\begin{equation}
+ e_j\le 8^{2j+1}\frac{z_*^{2j+2}}{(2j+2)!}.
+ \label{eq:short}
+\end{equation}
+The area between half-widths $b_j$ and $b_{j+1}$ is
+$(128j+96)d^2$. Thus a possible finite-time $R_m$ is
+$\sum_{j\ge m}(32j+24)(8z_*)^{2j+2}/(2j+2)!$.
+For unit disks at $T=1$ and $m=16$ this is less than
+$9.73\times10^{-6}$ by the ratio bound on successive terms.
+
+\subsection{A local test that permits exterior interference}
+\label{sec:nine}
+
+For an estimate valid at all times use the following form of
+local saturation, related to the stabilization argument of
+Ref.~\cite{SPY}. Read only the rain in a cell $Q_0$ and its
+eight neighbors, their union denoted by $H$. Require every
+available proposal in $Q_0$ to be accepted. Allow an available
+proposal outside $Q_0$ to be skipped. Never accept conflicting
+proposals. Let $p(t)$ be the probability that some such choice
+leaves positive available volume in $Q_0$ at $t$. Outside
+interference can cause the skips, but cannot prevent an
+otherwise available acceptance in $Q_0$ without a blocker in
+$H$. Ordinary adsorption in the nine cells would test only one
+of the possible choices.
+
+Here is a finite upper estimate tending to zero. The same proof
+works for a bounded inner region and any bounded surrounding
+region containing all its direct competitors. Take a packing
+bound $M$ in $H$, for instance $\lceil16d^2/a\rceil$ for the
+nine cells. Some interval between acceptances, including initial
+and final gaps, has length at least $b=t/(M+1)$. If there are $j$
+acceptances before this gap, let $v_i$ be the available volume
+in $Q_0$ after the first $i$ specified poses. Define backwards
+\begin{align}
+ f_j&=\ind_{\{v_j>0\}}\ee^{-b v_j},\nonumber\\
+ f_i&=\ind_{\{v_i>0\}}\min\left\{1,
+       \frac{\int_H f_{i+1}\dd\mu(x_{i+1})}{v_i}\right\},
+       \quad i<j .
+ \label{eq:localbranch}
+\end{align}
+Set the expression to zero at a zero denominator. Sum the
+resulting $f_0$ over $0\le j\le M$.
+
+To justify the bound, at a prescribed prefix any next selected
+proposal must be preceded by an interval free of rain in the
+available inner region. Sum over its possible labels by insertion.
+The waiting integral is bounded by
+$\int_0^\infty\ee^{-v_i u}\dd u=1/v_i$. For each fixed inserted
+time the later rain is independent of that empty interval.
+The last gap has the indicated void probability. Iterating a
+union bound for existence, capped at one at each step, allows
+even choices depending on later input. Incompatible extensions
+can be discarded or overcounted. At fixed poses the last weight
+tends to zero, then bounded convergence works back through
+each finite integral. Thus one may choose $t_*$ with
+\begin{equation}
+ p(t_*)\le16^{-9}.
+ \label{eq:test}
+\end{equation}
+For semialgebraic data the bounded integrands admit upper
+box sums by the same argument as in Sect.~\ref{sec:stop},
+using one on unsettled boxes. Interleaving times and refinements
+eventually suffices. The bound does not require an estimate of
+a typical saturation time.
+
+On a decreasing path as above, if the first $j$ cells all have
+their traced acceptance after $t_*$, each passes the local
+test of retaining positive volume at $t_*$. The relevant
+nine-cell neighborhoods lie inside the shared input. A null
+available set at the cut cannot receive an acceptance later,
+almost surely, even allowing all the finitely many local choices
+before the cut. Coloring both indices modulo three gives a
+color with at least $j/9$ cells whose tests are independent.
+Otherwise there is a descending path of $j$ proposals by $t_*$
+starting within $j$ steps of the root. Counting paths gives
+\begin{equation}
+ e_j\le 8^{j-1}p(t_*)^{j/9}
+ +(2j+1)^2 8^{j-1}\frac{(d^2t_*)^j}{j!}.
+ \label{eq:uniform}
+\end{equation}
+Every disagreement occurs at a finite arrival, so the argument
+also covers an infinite horizon.
+
+For $m\ge\max(1,44d^2t_*)$ and $j\ge m$, the right side of
+Eq.~\eqref{eq:pairfar} is bounded by
+$[1+(2j+1)^2]2^{-j}/4$, using $16\ee<44$.
+Multiplying by the successive square annuli and summing gives
+\begin{align}
+ \int_{\|h\|_\infty>b_m}|k_T(h)|\dd^2h&\le d^2 R_m,\nonumber\\
+ R_m&=2^{-m}\big(256m^3+1216m^2+3520m+5088\big).
+ \label{eq:tail}
+\end{align}
+The starting distance for this uniform bound can be large.
+
+\subsection{The near region and the macroscopic limit}
+
+For the spatial integral within $b_m$, the two directions of
+change in coverage between $h$ and $h'$ have equal probability.
+A change requires a particle covering just one of them. The
+mean intensity measure of accepted poses is $\lambda_T\mu$
+by translation and rotation invariance. Thus
+\begin{align}
+ |k_T(h)-k_T(h')|
+ &\le \tfrac12\lambda_T\mu(C_h\triangle C_{h'})\nonumber\\
+ &\le \frac{P}{\pi a}|h-h'|
+ \label{eq:modulus}
+\end{align}
+when the open material has finite perimeter $P$. For the last
+step, the change in the translated indicator in $L^1$ is at
+most the displacement times its directional variation. This
+follows by integrating the directional derivative for smooth
+approximations by convolution and passing to the limit. The
+average absolute projection of a unit normal is $2/\pi$, and
+$\lambda_T\le1/a$. With exact cell integrals of $\alpha_W$
+and sampling radius $\delta$, take $e_g\le4b_m^2P\delta/(\pi a)$.
+For more general material a bound on its translation modulus
+suffices. A square of side $L$ has
+$\alpha_W(h)=\prod_{i=1}^2(1-|h_i|/L)_+$, directly integrable
+on rectangles. Using this square in place of the limit introduces
+a near-region error at most $b_m^3/L$ by $|k_T|\le1/4$.
+
+There is also a direct relation to number fluctuations.
+Let $N_W$ count centers in a square of side $L>2d$. Then
+$M_W-aN_W$ is the integral of a signed local field confined to
+the strip of width $R$ on either side of the boundary. Its value
+at a point $x$ is the actual coverage indicator times the
+difference between membership in $W$ of $x$ and of its unique
+covering center, with zero on a miss. It depends only on the
+root list at $x$ and is bounded in absolute value by one.
+Equation~\eqref{eq:pairfar} after rescaling gives a uniform
+integrable covariance bound for this field. The strip has area
+$O(L)$, hence $\Var(M_W-aN_W)=O(L)$. Using
+$\Var M_W=O(L^2)$ and Cauchy--Schwarz gives
+\begin{equation}
+ \lim_{L\to\infty}\frac{\Var N_W}{L^2}
+       =\frac1{a^2}\int_{\R^2} k_T(h)\dd^2h .
+ \label{eq:countvar}
+\end{equation}
+For $T>0$ division by $\lambda_T$ gives the zero-frequency
+number variance normalized by the mean count. One may bound
+$\lambda_T$ below by $(1-\ee^{-ET})/E$, inserting a trial
+particle with no earlier conflicting proposal. This keeps
+the normalization away from zero at saturation as well.
+
+\section{Lower bounds from six disks}
+\label{app:lower}
+
+
+The same six disks suffice for both bounds. Relative to the
+fixed point the opening can lie entirely inside the cover disk
+or straddle its boundary.
+
+Integrate out rotations, so that a set of disk centers has proposal
+rate equal to its area. Write $B_r(o)$ for an open disk in center
+space. For $0<s<1/48$ allow $o$ to satisfy
+$|o-z|<1/2+s/4$. Put $u(\alpha)=(\cos\alpha,\sin\alpha)$.
+For $i=0,1,2$ set
+\begin{equation}
+ x_i=o+(1+s)u(\alpha_i),\qquad
+ y_i=o+b_i u(\beta_i).
+ \label{eq:ring}
+\end{equation}
+The angles $\alpha_i,\beta_i$ and lengths $b_i$ range independently
+within $1/100$ of $2\pi i/3$, $2\pi i/3+\pi/3$ and $5/4$,
+respectively, with angles in radians. The three $x_i$ determine the
+opening. The three $y_i$ guard the gaps between them
+(Fig.~\ref{fig:pocket}).
+
+At the reference values with $s=0$ the least pair distance is
+$\sqrt{21}/4$. Since $|u(\alpha)-u(\alpha')|\le|\alpha-\alpha'|$,
+the displacement relative to $o$ is at most $s+1/100$ for an
+inner center and $(1+5/4)/100$ for a guard. Both are less
+than $1/24$, so all pair distances exceed one.
+
+We claim that the six exclusion disks of radius one contain the
+entire annulus
+\begin{equation}
+ 6s\le |p-o|\le 3/2 .
+ \label{eq:annulus}
+\end{equation}
+Every ray from $o$ makes an angle at most $\pi/3+1/100$ with
+some inner direction. Its cosine is at least $1/2-1/100>9/20$.
+At distance $6s\le r\le1/2$ along that
+ray the squared distance to the corresponding $x_i$ is at most
+\begin{equation}
+ (1+s)^2+r^2-\tfrac9{10}(1+s)r
+ \le 1+(2+s)s-\tfrac25 r<1 .
+ \label{eq:inner}
+\end{equation}
+For $1/2\le r\le3/2$ the six directions reduce the angle bound
+to $\pi/6+1/100$, giving a cosine at least $\cos(\pi/6)-1/100>4/5$.
+The corresponding center has radius
+$1\le b\le4/3$ about $o$. The squared distance is bounded by
+$r^2+b^2-8rb/5$, whose maximum on this rectangle is $173/180$
+by separate convexity and evaluation at the four corners. This
+proves Eq.~\eqref{eq:annulus} with strict exclusion.
+
+Require exactly six proposals in $B_3(z)$ before $t_0$, with centers
+as in Eq.~\eqref{eq:ring} in the order $x_0,x_1,x_2,y_0,y_1,y_2$.
+Outside proposals are unrestricted. Write $d=|z-o|$.
+Since $d+4/3+1<3$, no outside particle can block any of the six.
+All are accepted. Each is at least $1+s-d>1/2$ from $z$, so
+the point remains bare.
+
+Let $P$ be the set of available centers in $B_{6s}(o)$ at $t_0$.
+All six centers are at least $1+s$ from $o$, and earlier outside
+proposals are farther away. Hence
+\begin{equation}
+ B_s(o)\subseteq P\subseteq B_{6s}(o),\qquad
+ \pi s^2\le |P|\le 36\pi s^2 .
+ \label{eq:pocketarea}
+\end{equation}
+Every cover lies within $d+1/2<3/2$ of $o$. By the excluded
+annulus, all available covers belong to $P$, so
+$V=P\cap B_{1/2}(z)$. Any center that could block even one point
+of $P$ lies within $1+6s<3/2$ of $o$. If available, it too must
+belong to $P$. Availability only decreases, so no later acceptance
+outside $P$ can alter this opening.
+
+Let $\sigma$ be the time of the first proposal in $P$ after $t_0$.
+It is accepted and eliminates every remaining placement in $P$
+because the diameter is at most $12s<1$. Given the proposal history
+$\mathcal F_{t_0}$ up to $t_0$, independent future rain gives
+\begin{equation}
+ \Prob(\sigma>T\mid\mathcal F_{t_0})
+       =\ee^{-|P|(T-t_0)},\qquad T>t_0 .
+ \label{eq:clock}
+\end{equation}
+Every opening in this construction has a finite mean filling
+time $1/|P|$ measured from $t_0$.
+
+\subsection{Where the opening lies}
+
+First take $d<1/8$. Then $d+6s<1/2$, so $V=P$.
+No available rival can shrink $V$. Hence all $J_j$ vanish and
+the history belongs to $G_{t_0}$. In this case $D_z\le t_0$ and $\tau_z=\sigma$.
+
+Next restrict the center $o$ to the annulus
+\begin{equation}
+ |d-1/2|<s/4 .
+ \label{eq:band}
+\end{equation}
+Now $d>s/2$. Let $e=(z-o)/d$. The two open disks
+\begin{equation}
+ P_\pm=B_{s/4}\big(o\pm(s/2)e\big)
+ \label{eq:subdisks}
+\end{equation}
+lie in $B_s(o)$ and hence in $P$. Centers in $P_+$ are at
+distance less than $d-s/4<1/2$ from $z$. Centers in $P_-$ are at
+distance greater than $d+s/4>1/2$. A placement in $P_+$ gives
+a hit. A placement in $P_-$ misses and blocks \emph{every} available
+cover since $V\subseteq P$ and the diameter of $P$ is less than
+one. The miss is permanent.
+
+From $t_0$ until $\sigma$ both disks remain available.
+Thus $v\ge\pi s^2/16$ and $J_1\ge\pi s^2/16$ throughout this
+wait. In fact the first center in $P$ is uniform there, so
+each outcome has probability at least $1/576$ by
+Eq.~\eqref{eq:pocketarea}. At $\sigma$ the history enters either
+$I$ or $L$ with the arrival included. Since the guarantees are
+monotone, the history could not have been decided before $t_0$
+either. Thus $D_z=\sigma$ almost surely in this case.
+
+\subsection{How often does the opening occur?}
+
+Requiring $o=z$ or $d=1/2$ exactly would give a null event.
+To measure the two families, observe that the first three centers
+recover $o$ and $1+s$ uniquely as circumcenter and circumradius.
+The prescribed angular intervals then recover all
+the remaining parameters. The absolute Jacobian of the twelve
+center coordinates is
+\begin{equation}
+ (1+s)^3 b_0b_1b_2
+ \begin{vmatrix}
+   \cos\alpha_0&\sin\alpha_0&1\\
+   \cos\alpha_1&\sin\alpha_1&1\\
+   \cos\alpha_2&\sin\alpha_2&1
+ \end{vmatrix}.
+ \label{eq:jac}
+\end{equation}
+Indeed, resolve each inner differential into radial and tangential
+components. The radial rows acting on $(\dd o,\dd s)$ give the
+displayed matrix and the angular columns give three factors $1+s$.
+The remaining block is ordinary polar area for each guard.
+The determinant is positive by the counterclockwise order of the
+three unit vectors. It stays bounded away from zero on the closed
+angle intervals since three distinct points of a circle cannot
+be collinear.
+
+The probability of exactly six proposals in the chosen cylinder
+is $\ee^{-9\pi t_0}(9\pi t_0)^6/6!$. Given this count, the centers
+in time order are independent and uniform in $B_3(z)$. The density
+including the count is therefore $\ee^{-9\pi t_0}t_0^6/6!$ against
+product area. We use only the specified order.
+
+After integration over the six angles and three guard radii, the
+resulting density in $(o,s)$ is bounded above and below by positive
+constants. For the guaranteed hit the allowed area for $o$ is
+$\pi/64$, independent of $s$. For the undecided point the area
+in Eq.~\eqref{eq:band} is
+\begin{equation}
+ \pi\big[(1/2+s/4)^2-(1/2-s/4)^2\big]=\pi s/2 .
+ \label{eq:bandmeasure}
+\end{equation}
+This extra factor of $s$ changes the power in the lower bound.
+Write $f_T(s)=\exp[-36\pi s^2(T-t_0)]$. By
+Eqs.~\eqref{eq:pocketarea} and \eqref{eq:clock} the two families
+give, for some $k_G,k_A>0$ and $T>t_0$,
+\begin{align}
+ \Prob\big(G_{t_0}\cap\{\tau_z>T\}\big)
+    &\ge k_G\int_0^{1/48} f_T(s)\dd s,\nonumber\\
+ \Prob(A_T)&\ge k_A\int_0^{1/48}s f_T(s)\dd s .
+ \label{eq:mixture}
+\end{align}
+For large $T$ both integrals include $0<s<(36\pi T)^{-1/2}$.
+On that interval $f_T(s)\ge\ee^{-1}$, proving the lower bounds in
+Eqs.~\eqref{eq:wait} and \eqref{eq:decisiontail}.\done
+
+\section{Upper bounds for late openings}
+\label{app:peaks}
+
+\subsection{A long interval without a local acceptance}
+
+The six-disk construction isolates an opening in advance. For
+upper bounds we must allow openings of every shape, including
+those whose future occupants can block each other. All the
+estimates below refer to the actual accepted centers of disks
+of diameter one. Constants $c,C>0$ may change between occurrences
+and are uniform in the observation time.
+
+Let $W=[0,1]^2$, $W_j=W+[-j,j]^2$, and write
+\begin{align*}
+ R_s(x)&=\dist(x,Y_s),\qquad F_s=\{x:R_s(x)>1\},\\
+ m_s&=|F_s\cap W_6| .
+\end{align*}
+The distance to the empty set is infinite. Only area is used
+here, so the circles at distance exactly one may be omitted.
+Almost surely no accepted triple is collinear, no four centers
+are cocircular, and there are no exact contacts. These assertions
+follow for all proposal tuples in countably many bounded
+spacetime boxes by absolute continuity. Limits of such tuples
+can of course have contacts.
+
+There is a fixed packing bound $M$ on the number of centers ever
+accepted in $W_7$. At least one of the $M+1$ equal intervals
+of length $b=T/(M+1)$ in $[0,T]$ has no acceptance there.
+For a given interval starting at $s$ this requires no proposal
+in $F_s\cap W_6$ throughout the interval, since any new blocker
+would have to be in $W_7$. Take $J_s(z)$ equal to either
+$\ind_{A_s(z)}$ or $\ind_{\{v_s(z)>0\}}$. Each decreases almost
+surely. Stationarity, a union bound and conditioning at the
+\emph{deterministic} interval starts give
+\begin{equation}
+ \Prob(J_T(z)=1)
+ \le\sum_{i=0}^M \E\left[\ee^{-b m_{ib}}
+                  \int_W J_{ib}(z')\dd^2z'\right].
+ \label{eq:long}
+\end{equation}
+Averaging over ground area computes the probability for every
+fixed $z$. No interval selected in hindsight is treated as
+independent of the rain.
+
+\subsection{The geometry of an opening}
+
+Fix a sufficiently small constant $a_0>0$. If somewhere in
+$W_4$ the distance $R_s$ exceeds $1+a_0$, then
+$m_s\ge\pi a_0^2$, at exponentially small cost in
+Eq.~\eqref{eq:long}. Otherwise, each component of $F_s$ meeting
+$W_2$ has compact closure inside $W_3$. Choose a maximum $p$
+of $R_s$ there. Write $r_p=R_s(p)=1+h$ and $L$ for the
+component diameter. At $p$ the three nearest centers form an
+acute triangle whose open circumdisk is empty. Call such a
+maximum a peak. Let $k$ be its distance from the longest side
+of this triangle, as in Fig.~\ref{fig:peaks}. We claim
+\begin{equation}
+ L^2\le Ch,\qquad kL\le Ch,\qquad
+ m_s\ge c(h^2+hL).
+ \label{eq:tube}
+\end{equation}
+
+\begin{figure}[tbp]
+\centering
+\resizebox{.95\linewidth}{!}{\input{peaks.tex}}
+\caption{\label{fig:peaks}Empty circles in center space.
+(a) Three old centers $A,Y,Z$ surround a local maximum $p$
+of clearance. The white opening near $p$ lies outside the
+shaded unit exclusion disks. The dashed circle has radius
+$1+h$. Small distance $k$ to the longest chord permits a long
+and narrow opening. (b) Two nearby maxima with a shared chord.
+Both heights are measured from the midpoint $o$ with the same
+choice of normal. The radii become redundant coordinates as
+the maxima merge. The signed heights continue to distinguish
+the two positions}
+\end{figure}
+
+First work with $a_0$ in place of $h$. Any free point in $W_3$
+must have two old centers at distances between 1 and $1+5a_0$.
+Otherwise moving $2a_0$ away from the closest one violates the
+distance bound in $W_4$. For each pair of centers the intersection
+of these two thin annuli projects to an interval of length
+$O(a_0)$ along the line of centers. Subtract squared distances
+and use separation at least one. The squared transverse
+coordinate then varies by $O(a_0)$ as well. Splitting by its
+sign leaves two pieces of diameter $O(\sqrt{a_0})$. The number
+of relevant pairs is bounded by packing. A connected subset
+covered by these pieces has diameter at most the sum of their
+diameters, by projection on any line. For small $a_0$ a path
+from $W_2$ to the boundary of $W_3$ is therefore impossible.
+Open connected sets in the plane are path connected.
+
+The maximum is attained in the interior since the free boundary
+has clearance one. The directions to the closest centers must
+surround the origin strictly. Otherwise a small step away from
+all of them in the weak sense increases all their squared
+distances strictly, and more distant centers remain farther
+than the old minimum. Thus exactly three closest centers
+surround $p$ and their triangle is acute. Only a bounded number
+of peaks is possible. Repeating the thin-annulus argument with
+$h$ instead of $a_0$ gives $L^2\le Ch$. In the absence of a
+second near center the entire step away from the first stays
+in the component.
+
+For any displacement $w$ from $p$ in the component there is
+a nearest-center direction $n$ with $r_p n\cdot w\ge k|w|$,
+since the triangle contains the disk of radius $k$ about $p$.
+Then $|r_p n-w|>1$ implies
+$2k|w|\le 2h+h^2+|w|^2$. Take $|w|\ge L/3$ to get the second
+bound. For the last bound, the disk of radius $h$ about $p$
+is free. Also choose $y$ in the component at distance at least
+$L/3$ from $p$. Along $(1-t)p+ty$ the squared distance to every
+old center is at least
+\begin{equation}
+ (1-t)(1+h)^2+t-t(1-t)L^2 .
+ \label{eq:segment}
+\end{equation}
+Since $L^2\le Ch$, this exceeds $(1+h/2)^2$ for a fixed
+initial fraction of the segment. Its $h/2$ neighborhood is
+free, giving area at least $chL$ without any convexity
+assumption on the component.
+
+\subsection{How much ground can still be undecided?}
+
+We need the following uniform estimates for peaks in a fixed
+bounded window. Write $h_p=r_p-1$ and use $k_p$ for $k$.
+For all deterministic $s$, all sufficiently small $a>0$ and
+$0<u\le1$,
+\begin{align}
+ \E\#\{p:0<h_p\le a\}&\le Ca,\nonumber\\
+ \E\#\{p:0<h_p\le a,\ k_p\le u\}&\le Cau,\nonumber\\
+ \E\!\!\sum_{\substack{p\ne q\\0<h_p,h_q\le a}}\!\!|p-q|
+   &\le Ca^2 .
+ \label{eq:peaks}
+\end{align}
+The last estimate includes pairs sharing old centers.
+Appendices~\ref{app:rank} and \ref{app:use} establish these
+bounds. We first show why the distance weight is the one
+needed on the ground.
+
+Whenever $v_s(z)>0$ at least one component contributes.
+Its void cost in Eq.~\eqref{eq:long} is bounded by
+$\ee^{-cTh_p^2}$ by Eq.~\eqref{eq:tube}. For a measure with
+mass at most $Ca^\nu$ in $(0,a]$ up to a fixed small cutoff,
+integration of $\ee^{-cTh^2}$ against it gives $O(T^{-\nu/2})$
+by integration by parts. Choose $a_0$ below that cutoff.
+The first line of Eq.~\eqref{eq:peaks} therefore gives
+$\Prob(v_T>0)\le CT^{-1/2}$.
+
+Indecision requires two conflicting free centers $x,y$ with
+$|x-z|<1/2$ and $|y-z|>1/2$. By Eq.~\eqref{eq:joint}, some
+member of a successful tuple of rivals must exclude a
+positive area of covers. The tuple and the cover can be taken
+off all contact circles by positive product volume. Both lie in
+$W_2$ for $z\in W$. This necessary condition allows several
+rivals to be required for a miss.
+
+If a component permits both outcomes for $z$, the point $z$ lies
+within $L_p$ of the radius-$1/2$ circle about its peak. Such
+points occupy area $O(L_p)$. Otherwise two components have
+opposite outcomes, so $z$ lies in the symmetric difference of
+the two disks of radius $1/2$ about their peaks. This area is
+$O(|p-q|)$ by slicing along the translation. Consequently
+\begin{equation}
+ \int_W\ind_{A_s(z)}\dd^2z\le
+ C\left(\sum_p L_p+\sum_{p\ne q}|p-q|\right).
+ \label{eq:ground}
+\end{equation}
+Here each component contributes a single maximizing peak.
+
+For a long thin opening the bound $L_p\le Ch_p/k_p$ alone
+would lose a logarithm. Keep the $h_pL_p$ area cost in
+Eq.~\eqref{eq:tube} and use boundedness of $\sqrt{x}\ee^{-cx}$
+to obtain
+\begin{align}
+ L_p\ee^{-bm_s}
+ &\le C\ee^{-cTh_p^2}\sqrt{L_p/(T h_p)}\nonumber\\
+ &\le C T^{-1/2}k_p^{-1/2}\ee^{-cTh_p^2}.
+ \label{eq:thin}
+\end{align}
+Summing dyadic ranges of $k_p$ in the second line of
+Eq.~\eqref{eq:peaks}, and using its first line above one,
+bounds the expected sum of $k_p^{-1/2}$ for $0<h_p\le a$
+by $Ca$. Integrating in $h_p$ gives $O(T^{-1})$ for the
+first sum in Eq.~\eqref{eq:ground} with the void weight.
+For the pair sum use $m_s\ge c\max(h_p,h_q)^2$ and the last
+line of Eq.~\eqref{eq:peaks}. Its contribution is again
+$O(T^{-1})$. Equation~\eqref{eq:long} now gives the required
+upper bound for $\Prob(A_T)$.
+
+\section{Counting localized configurations of accepted centers}
+\label{app:rank}
+
+Small openings are determined by centers drawn from the
+accepted process. Treating those centers as independent uniform
+points would miss the large time integrals near close contacts.
+Here we bound those integrals by the volume lost in making the
+contacts. A second difficulty is that exterior centers can
+shield a region from early arrivals.
+
+One way to control this interference is to group selections by
+the time of their last arrival. For each time bin, assign a cutoff
+to each of several well-separated outer rings. Either all centers
+accepted in some ring up to that arrival came by its cutoff, or
+every ring must pass a local test for a late acceptance. In the
+first case the cutoff bounds the outer time integrals. In the
+second, the tests are rare for late bins and their probabilities
+multiply because they read disjoint regions of the original Poisson
+rain. The accepted lists can be dependent. The proof below uses
+a different argument, combining time weights on nested squares.
+
+\subsection{A criterion in terms of distance derivatives}
+
+Consider a fixed number of distinct accepted centers selected
+in a fixed bounded region. Count ordered selections subject to
+specified geometric conditions, including that certain bounded
+open circumdisks be empty of accepted centers. We require this
+emptiness through the time $\tau$ of the last selected center,
+including that center. Emptiness at a later observation time
+implies this condition. Removing the observation-time cutoff
+after this reduction gives an upper bound.
+
+Suppose $k$ smooth real functions of the selected positions
+are confined to intervals of lengths $w_1,\ldots,w_k$.
+Let $B=\prod_i w_i$. Include arbitrarily many additional
+centers in any fixed bounded enlargement, all mutually
+compatible, with the same empty disks. In each such enlargement
+only finitely many centers are possible. Take a limiting
+configuration as the intervals shrink to the specified values,
+retaining all closed geometric restrictions. Order the centers
+and take any subset $E'$ of their pairs at distance one,
+oriented from earlier to later in this order. Let $d_j$ be
+the number of incoming edges at center $j$ and put
+\begin{equation}
+ w(E')=\sum_j\min\{2,(d_j-1)_+\}.
+ \label{eq:w}
+\end{equation}
+Let $E'$ also denote the distance gradients and $G$ the
+$k$ test gradients, in all center coordinates.
+
+\begin{lemma}\label{lem:rank}
+If at every such limit, for every order and edge subset,
+\begin{equation}
+ \rk(E',G)\ge w(E')+k+\ind_{\{E'\ne\varnothing\}},
+ \label{eq:rank}
+\end{equation}
+then the expected number of selections is at most $CB$ for
+sufficiently small widths. With one additional smooth test of
+width $u$, suppose its row is independent of $G$ at the limits
+with all widths tending to zero. Under Eq.~\eqref{eq:rank}
+there, the bound is $CB\sqrt u$. The additional row need
+only be independent in the absence of edge rows.
+\end{lemma}
+
+All uses below have fixed compact limiting sets and smooth
+formulas on neighborhoods of those sets. We allow finitely
+many choices of labels and coordinate charts. Constants are
+uniform in the widths, including their relative sizes.
+
+\subsection{A local bound on late arrivals}
+
+For a small disk $Q_0$ of radius $r_0=1/8$ use the test of
+Appendix~\ref{sec:nine} in the concentric disk $H$ of radius
+$1+r_0$. We claim its probability is at most $Ct^{-\beta}$
+for $t\ge1$ and some $\beta>0$. Write $V_j$ for the free
+area in $Q_0$ after excluding the unit disks of $j$ specified
+centers in $H$. For unweighted positions, with $0<u<1$,
+\begin{equation}
+ |\{X\in H^j:0<V_j(X)\le c u^2\}|\le C_j u .
+ \label{eq:localarea}
+\end{equation}
+Indeed, about the common origin expand all centers by $1+u$
+and replace a free $y$ by $(1-u/2)y$. Its new distances are
+at least $1+u-3ur_0/2$ by the triangle inequality. A disk
+of radius $r_0u/4$ about the new point is free and inside
+$Q_0$. Thus the entire positive-area set is mapped into the
+set with area exceeding $cu^2$, except for images outside
+$H^j$. Expansion increases volume and the escaping volume
+is at most $|((1+u)H)^j\setminus H^j|=O_j(u)$. Subtraction
+gives Eq.~\eqref{eq:localarea}.
+
+The last weight of Eq.~\eqref{eq:localbranch} has unweighted
+position integral $O(t^{-1/2})$ by Eq.~\eqref{eq:localarea}
+and integration of the exponential. If the next integral is
+$D$, splitting the current one at $cu^2$ gives
+$C(u+D/u^2)$, by the cap at one and Fubini. Take $u=D^{1/3}$
+for small $D$. The number of steps is bounded by packing, so
+a positive exponent remains. Summing over the possible $j$
+proves the claim.
+
+In particular, cover any exterior region by small grid cells
+contained in disks of radius $r_0$ centered on the cells. A
+cell contains at most one accepted center. Let $L$ be the
+largest nonnegative integer $l$ for which the local test leaves
+positive area at $2^l$, taking zero for an empty set of such
+indices. The tail of $L$ is at most $C2^{-\beta l}$ by a union
+bound. An actual acceptance in the cell at time $t$ satisfies
+\begin{equation}
+ \log(1+t)\le (L+2)\log 2
+ \label{eq:dominate}
+\end{equation}
+almost surely. It would otherwise require a later acceptance
+from a null available set. These upper bounds depend only on
+the raw local rains. A fixed finite coloring makes the outer
+disks $H$ disjoint within each color. Independence within
+colors and H\"older's inequality between colors give a finite
+exponential moment of the sum of the bounds in
+Eq.~\eqref{eq:dominate} over any finite set of cells. Its
+exponent $\eta>0$ can be fixed independently of their number.
+The value of the moment can depend on that number.
+
+\subsection{Allowing exterior centers to arrive early}
+
+Take $n+1$ triples of nested squares
+$U_i\subset H_i\subset D_i$, with gaps greater than two.
+The first $U_1$ contains all selections and their inspected
+disks. Put $B_i=D_i\setminus U_i$. Choose successive squares
+so far apart that the local tests just described for cells
+meeting $B_{i+1}$ use only rain outside $D_i$, with
+$D_i\subset U_{i+1}$. The first triple is fixed before
+choosing $n$. For each selection set
+\begin{equation}
+ S_i=\sum_{\substack{x\in B_i\ \mathrm{accepted}\\ t_x\le\tau}}
+                   \log(1+t_x).
+ \label{eq:belts}
+\end{equation}
+Write $\langle Z\rangle$ for the expectation of $Z$ summed
+over the selections. In particular we seek $\langle1\rangle$.
+
+For a fixed $i$, list all acceptances in $D_i$ through $\tau$.
+Write $X$ for those in $B_i$ and $Y$ for those in $U_i$,
+the latter in time order ending at $\tau$. Insert all these
+labels into the original rain. Every other proposal in $H_i$
+through $\tau$ must have an earlier blocker on this list, since
+all its potential blockers lie in $D_i$. To bound the probability
+above, in this necessary condition give all members of $X$
+time zero. Put $u_j$ for the waiting increments of $Y$ from
+time zero. The remaining void factor is
+\begin{equation}
+ \prod_j\ee^{-v_j u_j},\qquad
+ v_j=\left|H_i\setminus
+       \bigcup_{x\in X\cup Y_{<j}}B_1(x)\right|.
+ \label{eq:sleeve}
+\end{equation}
+In this appendix $B_1(x)$ with a center argument denotes a
+unit disk. The terminal interval after $\tau$ is unrestricted.
+All positions must still satisfy mutual compatibility and the
+geometric conditions, including disk emptiness. The factor
+$\ee^{-2S_i}$ permits integration of each time in $X$ at
+cost at most $\int_0^\infty(1+t)^{-2}\dd t=1$.
+
+Denote the resulting integrals over positions and the waiting
+increments against Eq.~\eqref{eq:sleeve} by $J_i(Z)$, with an
+additional factor $Z$ reading only $Y$ and its times. Include
+all possible counts, orders and choices of selected labels.
+There are finitely many by packing. For $i>1$ and $\delta>0$,
+the insertion argument gives
+\begin{align}
+ \left\langle\exp\left(-2S_1+\eta\sum_{l>1}S_l\right)\right\rangle
+       &\le C_n J_1(1),\nonumber\\
+ \left\langle\exp(-2S_i+\delta S_1)\right\rangle
+       &\le C_n J_i(\ee^{\delta S_1}).
+ \label{eq:comparison}
+\end{align}
+In the second line all of $B_1$ is inside $U_i$. For the first
+line dominate every later exterior sum by
+Eq.~\eqref{eq:dominate} \emph{before} inserting the first
+list. The dominating variables are unaffected by insertion
+inside $D_1$ and independent of the remaining void test in
+$H_1$. Their common exponential moment supplies the constant.
+No independence between accepted lists in different squares
+is needed.
+
+\subsection{Integrating near contacts}
+
+For Eq.~\eqref{eq:sleeve}, order $X$ before $Y$. For each $y_j$
+in $Y$ let $g_1\le g_2\le g_3$ be the three smallest gaps
+(distance minus one) to predecessors, capped at one and padded
+with ones if necessary. Then
+\begin{equation}
+ v_j\ge g_2g_3/16 .
+ \label{eq:rect}
+\end{equation}
+In fact let $n_1$ point toward the closest predecessor and
+choose the perpendicular unit vector $e$ pointing weakly away
+from the second. The rectangle of displacements
+$a e-b n_1$, $0\le a\le g_3/4$, $0\le b\le g_2/4$,
+avoids the first disk. Toward the second it loses at most $b$
+of radial clearance. Its displacement is less than $g_3$ and
+it lies in $H_i$ by the margin about $U_i$. Missing directions
+can be chosen arbitrarily subject to perpendicularity.
+
+Classify all gaps to predecessors with later endpoint in $Y$
+by $2^{-l_e-1}<g_e\le2^{-l_e}$, and let $L=\max l_e$, zero
+if there are none. Exact contacts form a null set in the
+position integrals. For $1\le l\le L$ let $E_l$ collect edges
+of depth at least $l$. Each layer charges inverse gaps only
+for the second and third neighbors present at that depth.
+Equation~\eqref{eq:rect} gives
+\begin{equation}
+ \prod_j v_j^{-1}\le C_i 2^{\sum_{l=1}^L w(E_l)} .
+ \label{eq:timecost}
+\end{equation}
+After taking out these factors, the waiting increments in the
+comparison integral are independent exponentials of rates at
+least $c2^{-2L}$. If $M_1$ bounds the packing in $B_1$, fix
+$\delta>0$ with $2\delta M_1\le1/4$. Since
+$\ee^{\delta S_1}\le(1+\tau)^{\delta M_1}$, scaling a bounded
+number of exponentials bounds the extra moment by $C_i2^{L/4}$.
+This $\delta$ depends only on the first squares.
+
+We next bound the position volume of a fixed assignment of
+depths. At a limiting configuration retain all exact contacts
+as candidates. All other pairs have bounded depth in a
+neighborhood. For each independent subset of the test and
+contact rows, complete the associated functions by original
+coordinates to a local coordinate system. The inverse function
+theorem gives a neighborhood of injectivity with Jacobian
+bounded away from zero. There are finitely many subsets so
+the neighborhood can be common to them. Compactness gives
+finitely many such charts. For sufficiently small widths they
+cover the positions in question, since otherwise a limiting
+configuration would be missed.
+
+Start with the $k$ test rows, independent by
+Eq.~\eqref{eq:rank}. Add independent candidate contacts greedily
+in decreasing order of depth. At each sufficiently large layer
+$l\le L$ the chosen rows of depth at least $l$ together with
+$G$ span all rows of $(E_l,G)$ at the chart center. Hence at
+least $w(E_l)+1$ contact rows have been chosen at that layer.
+Their depth sum counts these layers with multiplicity. The
+bounded initial layers cost a fixed factor. Changing variables
+on the chart and integrating over the chosen coordinate ranges
+therefore gives position volume at most
+\begin{equation}
+ C_i B\,2^{-L-\sum_l w(E_l)} .
+ \label{eq:volume}
+\end{equation}
+Multiplication by Eq.~\eqref{eq:timecost} and the possible
+moment leaves $C_i B\,2^{-3L/4}$.
+
+If the additional row of width $u$ is used, repeat with all
+$k+1$ test rows first. The rank condition still allows at least
+$w(E_l)$ independent contact rows beyond them. This gives a
+second bound $C_i B u\,2^{L/4}$ after time integration. The
+geometric mean with the preceding bound gives
+$C_i B\sqrt u\,2^{-L/4}$. Both estimates are on the same
+charts near the joint limit. At fixed $L$ the number of depth
+assignments is polynomial in $1+L$, since the number of pairs
+is bounded. The resulting sums converge.
+
+\subsection{Removing the time weights}
+
+Choose an integer $a_*$ with $a_*\eta\ge2$, then $n$ with
+$n\delta\ge2a_*$. Raise the first integrand on the left of
+Eq.~\eqref{eq:comparison} to the power $a_*$ and multiply by
+the other $n$ integrands. The exponent of every $S_i$ is
+nonnegative. The product is at least one for each selection.
+Take its $(a_*+n)$th root and apply H\"older's inequality to
+the common measure defining $\langle\cdot\rangle$. Each
+factor has the same bound in the widths just proved, and the
+H\"older weights sum to one. This proves Lemma~\ref{lem:rank}.
+The argument can first be restricted to $\tau$ below a
+deterministic cutoff and then extended by monotone
+convergence.\done
+
+\section{Counting one peak and a pair of peaks}
+\label{app:use}
+
+We now apply Lemma~\ref{lem:rank}. Count all triples giving
+peaks, allowing repeated use of the same old center in two
+different triples. There are only finitely many identifications
+of labels. The open disks at a common time $s$ are empty through
+the last selected arrival, as required. The triangles remain
+nondegenerate at the limits. Their areas are the products of
+the three sides divided by four times the circumradius, with
+sides at least one and radii near one. Circumcenters and radii
+are consequently smooth in local coordinates.
+
+\subsection{Independent contact rows}
+
+Call a vertex with at least one incoming edge a head. For
+$m$ heads we first establish
+\begin{equation}
+ \rk E'\ge w(E')+\min(m,3).
+ \label{eq:heads}
+\end{equation}
+All rows entering the first three heads are independent.
+To see this, suppose there is a linear dependence and regard
+the nonzero coefficients as signed forces along the edges.
+At each vertex the forces balance. In this subgraph every
+vertex other than the at most three designated heads is
+joined only to heads. A vertex carrying just two forces must
+be the midpoint of two heads separated by two. Replace it
+by a single bar of length two. Each pair allows at most one
+such bar, and cannot also be directly joined.
+
+If there is no nonhead with three forces, the reduced simple
+graph on at most three heads could balance only as a collinear
+triangle. Its lengths would be $1,1,2$, and the midpoint of
+the long bar would already be occupied by the third head.
+If a nonhead carries three forces it is the unique unit
+circumcenter of the heads. Any length-two bar would have
+its midpoint there too, so there is no other midpoint.
+A radial force at a head cannot be balanced by just one direct
+unit chord, since a radial chord would be a diameter. Each
+head would therefore need both direct chords. An equilateral
+triangle of unit side has circumradius less than one, a
+contradiction. A vertex with only one force cannot balance.
+This proves independence for the first heads. Each subsequent
+head adds at least $\min\{2,(d_j-1)_+\}$ independent rows
+in its own new coordinates, since three distinct directions
+to unit neighbors cannot all lie on one line. The first heads
+each supply at least one extra row, giving Eq.~\eqref{eq:heads}.
+
+\subsection{A radius and a short height}
+
+At a limiting peak $p$ of radius one write the old centers as
+$X_i=p+n_i$ with $|n_i|=1$. There are weights
+$\lambda_i\ge0$, $\sum_i\lambda_i=1$ and
+$\sum_i\lambda_i n_i=0$, by closure of the acute-triangle
+condition. Differentiating the three distances and averaging
+cancels the motion of $p$, leaving
+\begin{equation}
+ \dd r_p=\sum_i\lambda_i n_i\cdot\dd X_i .
+ \label{eq:diff}
+\end{equation}
+This row is nonzero. For one or two heads temporarily append
+$p$ as the last vertex, with three incoming unit edges. The
+empty open disk keeps this augmented configuration compatible.
+There are now at most three heads, so all edge rows are
+independent. Eliminating the two columns of $p$ from the
+new rows leaves Eq.~\eqref{eq:diff} independent of $E'$.
+With three or more heads Eq.~\eqref{eq:heads} already suffices.
+This proves Eq.~\eqref{eq:rank} for one radius and thus the
+first line of Eq.~\eqref{eq:peaks}. For two test rows including
+a radius it leaves only zero heads and one head to check.
+
+For small $k_p$ let $Y,Z$ be the endpoints of the longest
+side, $o$ its midpoint and $e$ a smooth choice of unit normal.
+If $A$ is the third old center, the signed height is
+\begin{equation}
+ H_p=(p-o)\cdot e=
+ \frac{|A-o|^2-|Y-o|^2}{2(A-o)\cdot e},\qquad |H_p|=k_p .
+ \label{eq:height}
+\end{equation}
+This follows by equating squared circumradii. At the limit
+$H_p=0$ the chord is a diameter and $\dd r_p=\dd|Y-Z|/2$.
+The derivative of $H_p$ along $e$ at either endpoint is
+$-1/2$ by Eq.~\eqref{eq:height}. With just one head at
+least one endpoint has no incident edge. Otherwise the
+endpoints would be a unit apart or have a common unit neighbor
+at $o$, prohibited by the empty disk. In the two coordinates
+of the free endpoint the radius and height rows are independent.
+This works with no edges as well. Applying the lemma to both
+tests proves the second line of Eq.~\eqref{eq:peaks} for small
+$u$. For $u$ bounded below use the first line.
+
+\subsection{Two peaks at positive separation}
+
+Suppose the limiting centers $p,q$ are distinct. Each has a
+positive-weight center in Eq.~\eqref{eq:diff} unused by the
+other positive weights. Otherwise the weighted mean squared
+distance of the first group to the other peak would be both
+one and $1+|p-q|^2$. With no edges the two radius rows are
+therefore independent.
+
+Suppose a combination of the two rows lies in the span of
+edges with a single head $Z$. Both coefficients must be nonzero.
+A positive-weight center $A$ exclusive to $p$ must be $Z$
+or must balance its radial force along an edge to $Z$. In the
+latter case $A=(Z+p)/2$, since $Z=p$ is forbidden. These
+possibilities require $|Z-p|=1$ and 2 respectively. Thus
+there is exactly one such exclusive center. Let $B$ be the
+corresponding center for $q$.
+
+If only one positive-weight center $M$ is shared, both
+supports consist of diameters. The vector $Z-M$ is two or
+three times $p-M$, and likewise for $q-M$. Taking lengths
+forces the same multiple and then $p=q$. With two shared
+positive-weight centers the intersection chord of the two
+circles has length at least one. Thus $d'=|p-q|\le\sqrt3$.
+Two exclusive midpoints would satisfy
+$|A-B|=d'/2<1$. If $A=Z$ and $B=(Z+q)/2$, then
+\begin{equation}
+ |p-B|^2=((d')^2-1)/2\le1 .
+ \label{eq:mid}
+\end{equation}
+A strict inequality violates disk emptiness. Equality gives
+a third common point on the two circles. The reversed case
+is identical, and both exclusive centers cannot be the same
+head. This proves the rank condition for the two radii at
+fixed positive separation, giving count $O(a^2)$ uniformly
+above any fixed separation threshold in our bounded window.
+
+\subsection{When the two peaks approach each other}
+
+Write $d'=|q-p|>0$ and $e=(q-p)/d'$. For every unit direction
+$n_i$ of a defining center of $p$, emptiness of the disk at
+$q$ implies
+\begin{equation}
+ n_i\cdot e\le
+ \frac{r_p^2-r_q^2+(d')^2}{2r_p d'} .
+ \label{eq:halves}
+\end{equation}
+Average with the balancing weights and exchange $p,q$ to find
+$|r_p^2-r_q^2|\le(d')^2$. In a merging limit the directions
+at $p$ are therefore in one closed semicircle, and those at
+$q$ in the opposite semicircle. Balance in a closed semicircle
+requires the antipodal pair perpendicular to $e$. Separation
+of old centers by at least one forces the same two labels in
+both pairs. By compactness, for sufficiently small $d'$ and
+radius excesses the two triples share a chord $YZ$. The third
+centers $A,B$ are on opposite sides and stay a positive
+distance from its line. Otherwise one would coincide with an
+endpoint in the limit.
+
+Use the same normal for both signed heights in
+Eq.~\eqref{eq:height}, as in Fig.~\ref{fig:peaks}(b).
+By Pythagoras,
+\begin{align}
+ d'&=|H_p-H_q|,\nonumber\\
+ r_p^2-r_q^2&=(H_p-H_q)(H_p+H_q),\nonumber\\
+ |H_p+H_q|&\le\min(d',Ca/d') .
+ \label{eq:merge}
+\end{align}
+The last line uses $0<h_p,h_q\le a$. At coincidence the
+two radius rows agree. Use $r_p,H_p+H_q$ as the main tests
+instead. With no edges one can add $H_p$ as well, since
+each third center has a nonzero radial derivative in its own
+height and the radius row is supported on the chord endpoints.
+With one head, a nonzero coefficient of the height sum
+requires both third centers to transmit radial forces. If one
+is the head its distance to $o$ is one and the other requires
+two. Otherwise both must be the same midpoint between $o$
+and the head. Both alternatives are impossible. This proves
+Eq.~\eqref{eq:rank} for the main rows.
+
+In the band $u/2<d'\le u$ we have $|H_p|\le u$ by
+Eq.~\eqref{eq:merge}. Use it as the extra test of
+Lemma~\ref{lem:rank}. The expected pair count and the
+expected sum of distances in this band are bounded respectively by
+\begin{equation}
+ Ca\min(u,a/u)\sqrt u,\qquad Ca^2\sqrt u .
+ \label{eq:bands}
+\end{equation}
+Summing the second bound over the dyadic bands gives
+$O(a^2)$. First choose $u_0$ small enough for the merging charts, then
+choose the radius cutoff small enough also for the compact
+region of separation at least $u_0$. Adding that contribution
+proves the last line of Eq.~\eqref{eq:peaks} and completes
+the upper bounds.\done
+
+\section{Scope of the formal proofs}
+\label{app:formal}
+
+The Lean~4 companion covers joint blocking, the two positive series,
+continuation from the accepted configuration, and bounds for spatial
+covariances and variances. For unit rods it gives the finite mean
+decision time in Eq.~\eqref{eq:rodmean}. For disks it gives both
+infinite means in Eq.~\eqref{eq:means} and the two-sided bounds in
+Theorem~\ref{cor:wait}. It also establishes the optimal prediction
+rule, the conditional joint law in Sect.~\ref{sec:worlds}, and the
+rates for prediction error, disagreement and their time integrals.
+
+There are two proofs of the disk upper bounds. One works at the
+marked point and uses the time bins and separated rings described
+at the start of Appendix~\ref{app:rank}. The other averages over
+the square in Appendix~\ref{app:peaks} and uses weighted circular
+belts in place of the square belts in Appendix~\ref{app:rank}.
+For the peak counts the open circumdisks must stay empty through
+the last selected arrival. Testing only through the last of the
+three defining centers counts a different event. A separate bound
+allows intervening filling but requires the selected late center
+to lie on or outside the circumcircle and within five diameters
+of its center.
+
+\end{appendices}
+
+\ifSNtemplate
+  \let\templatebibitem\bibitem
+  \renewcommand{\bibitem}[2][]{%
+    \templatebibitem[#1]{#2}%
+    \def\pageletters{\ifcsname prefix#2\endcsname\csname prefix#2\endcsname\fi}}
+\fi
+\setlength{\bibsep}{2.5pt plus .5pt minus .5pt}
+\renewcommand{\bibfont}{\fontsize{9.25bp}{10.75bp}\selectfont\raggedright}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+\interlinepenalty=10000
+\bibliography{references}
+\end{document}

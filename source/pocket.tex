@@ -1,0 +1,91 @@
+\begin{tikzpicture}[font=\fontsize{11.35bp}{13.05bp}\selectfont,line width=.5pt,line join=round]
+\definecolor{sea}{HTML}{126672}
+\definecolor{clay}{HTML}{A5451B}
+% Model lengths in (a) and (b). The center o is the origin of each panel.
+\def\gap{0.015625}
+\def\inner{1.015625}
+\def\guard{1.25}
+\begin{scope}[x=1.02cm,y=1.02cm]
+\node at (-1.85,1.55) {(a)};
+\foreach \i in {0,120,240}{
+  \draw[sea,fill=sea!15] (\i:\inner) circle[radius=.5];
+  \fill[sea] (\i:\inner) circle[radius=1.2pt];
+}
+\foreach \i in {60,180,300}{
+  \draw[clay,fill=clay!12] (\i:\guard) circle[radius=.5];
+  \fill[clay] (\i:\guard) circle[radius=1.2pt];
+}
+\node[text=sea] at (1.02,.24) {$x_0$};
+\node[text=clay] at (.63,1.32) {$y_0$};
+\draw[dashed] (0,0) circle[radius=.5];
+\fill (.0625,0) circle[radius=1.2pt] node[below] {$z$};
+\end{scope}
+\begin{scope}[shift={(4.43cm,0)},x=1.02cm,y=1.02cm]
+\node at (-1.85,1.55) {(b)};
+\begin{scope}
+\clip (0,0) circle[radius=1.5];
+\foreach \i in {60,180,300}{
+  \fill[clay!29] (\i:\guard) circle[radius=1];
+}
+\foreach \i in {0,120,240}{
+  \fill[sea!20] (\i:\inner) circle[radius=1];
+}
+\foreach \i in {60,180,300}{
+  \draw[clay,densely dotted] (\i:\guard) circle[radius=1];
+  \fill[clay] (\i:\guard) circle[radius=1.2pt];
+}
+\foreach \i in {0,120,240}{
+  \draw[sea] (\i:\inner) circle[radius=1];
+  \fill[sea] (\i:\inner) circle[radius=1.2pt];
+}
+\end{scope}
+\draw (0,0) circle[radius=1.5];
+\draw[black!65,dashed] (0,0) circle[radius=.5];
+\draw[thick] (0,0) circle[radius=6*\gap];
+\draw (20:1.5)--(20:1.74) node[right,inner sep=1pt] {$3/2$};
+\draw (20:.5)--(20:.72) node[right,inner sep=1pt] {$1/2$};
+\end{scope}
+% Panel (c) uses s as the unit of length.
+\begin{scope}[shift={(8.92cm,0)},x=.255cm,y=.255cm]
+\node at (-7.4,6.2) {(c)};
+\begin{scope}
+\clip (0,0) circle[radius=6];
+\foreach \i in {0,120,240}{
+  \fill[sea!20] (\i:65) circle[radius=64];
+}
+\foreach \i in {0,120,240}{
+  \draw[sea] (\i:65) circle[radius=64];
+}
+\end{scope}
+\draw (0,0) circle[radius=6];
+\draw[black!75,dashed] (0,0) circle[radius=1];
+\fill (0,0) circle[radius=.9pt];
+\draw (0,0)--(-2.1,-1.95) node[below left,inner sep=1pt] {$o$};
+\fill (4,0) circle[radius=1.2pt] node[below] {$z$};
+\draw (.45,1.1)--(1.9,3.6) node[above right,inner sep=1pt] {$P$};
+\draw[|-|] (-1.9,-3.55)--(-.9,-3.55) node[midway,below] {$s$};
+\draw[->] (0,0)--(90:6) node[pos=.74,left] {$6s$};
+\end{scope}
+% The same central pocket in units of s, with z now at (32,0).
+\begin{scope}[shift={(13.35cm,0)},x=.612cm,y=.612cm]
+\node at (-3.08,2.58) {(d)};
+\begin{scope}
+\clip (0,0) circle[radius=2.5];
+\foreach \i in {0,120,240}{
+  \fill[sea!20] (\i:65) circle[radius=64];
+}
+\foreach \i in {0,120,240}{
+  \draw[sea] (\i:65) circle[radius=64];
+}
+\draw[black!75,dashed] (0,0) circle[radius=1];
+\draw[thick] (32,0) circle[radius=32];
+\fill[black] (0,0) circle[radius=.9pt];
+\filldraw[draw=sea,fill=sea!65] (.5,0) circle[radius=.25];
+\filldraw[draw=clay,fill=clay!55] (-.5,0) circle[radius=.25];
+\end{scope}
+\draw (0,0) circle[radius=2.5];
+\draw (.55,.15)--(1.45,.88) node[above,inner sep=1.5pt] {$P_+$};
+\draw (-.55,-.15)--(-1.27,-1.12) node[below,inner sep=1pt] {$P_-$};
+\draw[->] (1.2,0)--(2.1,0) node[midway,below,inner sep=2.5pt] {$e$};
+\end{scope}
+\end{tikzpicture}

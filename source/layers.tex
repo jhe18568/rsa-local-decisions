@@ -1,0 +1,36 @@
+\begin{tikzpicture}[font=\fontsize{7.45bp}{9.15bp}\selectfont, line width=.5pt]
+\definecolor{sea}{HTML}{126672}
+\definecolor{clay}{HTML}{A5451B}
+\begin{scope}[x=.66cm,y=.66cm]
+\node at (-2.45,2.25) {(a)};
+\filldraw[fill=black!6,draw=black!60] (0,0) circle[radius=2.5];
+\filldraw[fill=clay!20,draw=clay] (0,0) circle[radius=1.5];
+\filldraw[fill=sea!21,draw=sea] (0,0) circle[radius=.5];
+\node at (0,0) {$C$};
+\node at (0,1) {$H$};
+\node at (0,2) {$W$};
+\foreach \r/\k/\ink in {.5/1/sea,1.5/3/clay,2.5/5/black!75}{
+  \coordinate (edge) at (225:\r);
+  \draw[black!66,line width=.36pt] (edge)--(-2.56,0 |- edge)
+    node[left,text=black,inner sep=1.5pt] {$\k/2$};
+  \fill[\ink] (edge) circle[radius=1.05pt];
+}
+\end{scope}
+\begin{scope}[x=1.45cm,y=1.45cm,shift={(1.74,0)}]
+\node at (-.35,1.02) {(b)};
+\fill[black!6] (-.25,-.67) rectangle (2.5,.67);
+\begin{scope}
+\clip (-.25,-.67) rectangle (2.5,.67);
+\fill[clay!20] (0,0) circle[radius=1.5];
+\fill[sea!21] (0,0) circle[radius=.5];
+\end{scope}
+\draw[black!60] (-.25,0)--(2.5,0);
+\draw[sea,dashed,thick] (.3,0) circle[radius=.5];
+\draw[clay,dashed,thick] (1.1,0) circle[radius=.5];
+\draw[thick] (1.9,0) circle[radius=.5];
+\foreach \r/\k in {.3/c,1.1/x,1.9/y}{\fill (\r,0) circle[radius=.026] node[above] {$\k$};}
+\foreach \r/\k in {0/0,.5/0.5,1.5/1.5,2.5/2.5}{
+\draw (\r,-.67)--(\r,-.74) node[below,inner sep=2pt] {$\k$};}
+\fill (0,0) circle[radius=.033] node[below] {$z$};
+\end{scope}
+\end{tikzpicture}
